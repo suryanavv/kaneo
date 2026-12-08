@@ -897,7 +897,7 @@ export function broadcastToProject(
     projectBroadcastQueues.set(projectId, new Map());
   }
 
-  const messageKey = `${message.type === "TASKS_REORDERED" ? `${message.type}:${crypto.randomUUID()}` : message.type}:${message.taskId ?? ""}:${message.sourceTaskId ?? ""}:${message.targetTaskId ?? ""}`;
+  const messageKey = `${message.type === "TASKS_REORDERED" ? `${message.type}:${crypto.randomUUID()}` : message.type}:${message.taskId ?? ""}:${message.sourceTaskId ?? ""}:${message.targetTaskId ?? ""}:${message.pageId ?? ""}`;
   const previous = projectBroadcastQueues.get(projectId)?.get(messageKey);
   projectBroadcastQueues.get(projectId)?.set(messageKey, {
     message: {
@@ -1165,6 +1165,34 @@ subscribeToEvent<{
   if (options?.requireDelivery)
     await publishRequiredProjectBroadcast(message, initiatorId);
   else broadcastToProject(projectId, message, initiatorId);
+});
+
+// Only ids travel over the socket; clients refetch pages through the API,
+// which applies page visibility.
+subscribeToEvent<{
+  projectId: string;
+  pageId?: string;
+  initiatorId?: string;
+}>("project-page.updated", async ({ projectId, pageId, initiatorId }) => {
+  if (!projectId) return;
+  broadcastToProject(
+    projectId,
+    { type: "PAGES_UPDATED", projectId, ...(pageId ? { pageId } : {}) },
+    initiatorId,
+  );
+});
+
+// Only shared views are announced; personal views never leave their owner.
+subscribeToEvent<{
+  projectId?: string;
+  initiatorId?: string;
+}>("project-saved-view.updated", async ({ projectId, initiatorId }) => {
+  if (!projectId) return;
+  broadcastToProject(
+    projectId,
+    { type: "SAVED_VIEWS_UPDATED", projectId },
+    initiatorId,
+  );
 });
 
 for (const eventName of taskUpdateEvents) {

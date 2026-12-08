@@ -19,6 +19,7 @@ import { publishEvent } from "../../events";
 import { grantProjectToRestrictedMember } from "../../project-access/grant-project-to-restricted-member";
 import { filterUsersWithProjectAccess } from "../../project-access/filter-users-with-project-access";
 import { closeProjectConnections } from "../../ws";
+import { resetViewsForMovedProject } from "../../project-saved-views/reset-views-for-moved-project";
 import { findProjectKeyConflict } from "../project-key";
 import { lockProjectOrdering } from "./project-placement";
 
@@ -246,6 +247,8 @@ async function moveProject(
           ),
         ),
       );
+
+    await resetViewsForMovedProject(tx, id, targetWorkspaceId);
 
     // Assets and task labels denormalize the project's workspace.
     await tx

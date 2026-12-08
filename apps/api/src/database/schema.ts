@@ -18,6 +18,10 @@ import type { AuditWebhookPayload } from "../admin/webhooks/audit-webhook-payloa
 import type { GitHubImportState } from "../github-integration/import-state";
 import type { ImportRunProject } from "../import/import-run-project";
 import type { TaskRecurrence } from "../task/recurrence/schema";
+import type {
+  SavedViewFilters,
+  SavedViewSort,
+} from "../project-saved-views/schema";
 import type { TangledOutcome } from "../plugins/tangled/outcome-types";
 
 // Timestamp columns without a time zone hold UTC (Drizzle reads and writes
@@ -891,6 +895,102 @@ export const activityTable = pgTable(
   ],
 );
 
+export const projectPageTable = pgTable(
+  "project_page",
+  {
+    id: text("id")
+      .$defaultFn(() => createId())
+      .primaryKey(),
+    projectId: text("project_id")
+      .notNull()
+      .references(() => projectTable.id, {
+        onDelete: "cascade",
+        onUpdate: "cascade",
+      }),
+    parentId: text("parent_id"),
+    title: text("title").notNull().default(""),
+    icon: text("icon"),
+    content: text("content").notNull().default(""),
+    position: integer("position").notNull().default(0),
+    // "project" pages are visible to everyone with project access; "private"
+    // pages only to their creator.
+    visibility: text("visibility", { enum: ["project", "private"] })
+      .notNull()
+      .default("project"),
+    lockedAt: timestamp("locked_at", { mode: "date" }),
+    createdBy: text("created_by").references(() => userTable.id, {
+      onDelete: "set null",
+      onUpdate: "cascade",
+    }),
+    updatedBy: text("updated_by").references(() => userTable.id, {
+      onDelete: "set null",
+      onUpdate: "cascade",
+    }),
+    version: integer("version").notNull().default(1),
+    createdAt: timestamp("created_at", { mode: "date" })
+      .default(utcNow)
+      .notNull(),
+    updatedAt: timestamp("updated_at", { mode: "date" })
+      .default(utcNow)
+      .$onUpdate(() => new Date())
+      .notNull(),
+  },
+  (table) => [
+    foreignKey({
+      columns: [table.parentId],
+      foreignColumns: [table.id],
+      name: "project_page_parent_id_fk",
+    })
+      .onDelete("cascade")
+      .onUpdate("cascade"),
+    index("project_page_tree_idx").on(
+      table.projectId,
+      table.parentId,
+      table.position,
+    ),
+    index("project_page_parentId_idx").on(table.parentId),
+    index("project_page_createdBy_idx").on(table.createdBy),
+  ],
+);
+
+export const projectSavedViewTable = pgTable(
+  "project_saved_view",
+  {
+    id: text("id")
+      .$defaultFn(() => createId())
+      .primaryKey(),
+    projectId: text("project_id")
+      .notNull()
+      .references(() => projectTable.id, {
+        onDelete: "cascade",
+        onUpdate: "cascade",
+      }),
+    // Shared views outlive their creator; personal views are only listed for
+    // their creator, so a deleted user's personal views are never shown.
+    createdBy: text("created_by").references(() => userTable.id, {
+      onDelete: "set null",
+      onUpdate: "cascade",
+    }),
+    shared: boolean("shared").notNull().default(false),
+    name: text("name").notNull(),
+    layout: text("layout").notNull(),
+    filters: jsonb("filters").$type<SavedViewFilters>().notNull(),
+    sort: jsonb("sort").$type<SavedViewSort>().notNull(),
+    includeSubtasks: boolean("include_subtasks"),
+    createdAt: timestamp("created_at", { mode: "date" })
+      .default(utcNow)
+      .notNull(),
+    updatedAt: timestamp("updated_at", { mode: "date" })
+      .default(utcNow)
+      .$onUpdate(() => new Date())
+      .notNull(),
+  },
+  (table) => [
+    index("project_saved_view_project_idx").on(table.projectId, table.shared),
+    index("project_saved_view_createdBy_idx").on(table.createdBy),
+  ],
+);
+
 export const assetTable = pgTable(
   "asset",
   {
@@ -917,6 +1017,10 @@ export const assetTable = pgTable(
       onDelete: "cascade",
       onUpdate: "cascade",
     }),
+    pageId: text("page_id").references(() => projectPageTable.id, {
+      onDelete: "cascade",
+      onUpdate: "cascade",
+    }),
     objectKey: text("object_key").notNull().unique(),
     filename: text("filename").notNull(),
     mimeType: text("mime_type").notNull(),
@@ -936,6 +1040,7 @@ export const assetTable = pgTable(
     index("asset_projectId_idx").on(table.projectId),
     index("asset_taskId_idx").on(table.taskId),
     index("asset_activityId_idx").on(table.activityId),
+    index("asset_pageId_idx").on(table.pageId),
     index("asset_createdBy_idx").on(table.createdBy),
     index("asset_draft_expiry_idx")
       .on(table.createdAt, table.id)

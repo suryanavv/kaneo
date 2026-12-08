@@ -56,6 +56,7 @@ export const SHORTCUTS = {
   goToSettings: { keys: ["g s"], category: "navigation" },
   goToTasks: { keys: ["g a"], category: "navigation", scope: "view" },
   goToBacklog: { keys: ["g b"], category: "navigation", scope: "view" },
+  goToPages: { keys: ["g d"], category: "navigation", scope: "view" },
   goToProject: {
     keys: projectDigits,
     category: "navigation",

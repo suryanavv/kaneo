@@ -13,6 +13,9 @@ type AssetAccessTarget = {
   workspaceArchived?: boolean;
   surface: string;
   createdBy?: string | null;
+  /** Set for assets embedded in a project page. */
+  pageVisibility?: string | null;
+  pageCreatedBy?: string | null;
 };
 
 /** Only description assets belong to the public project representation. */
@@ -39,6 +42,19 @@ export async function authorizeAssetAccess(
       message: "Staged uploads are private to their owner",
     });
   await assertProjectAccess(userId, asset.projectId);
+  if (asset.surface === "page" && asset.pageVisibility === "private") {
+    // Same rule as the page itself: only its creator, or project managers
+    // once the creator is gone.
+    const visible = asset.pageCreatedBy
+      ? asset.pageCreatedBy === userId
+      : (
+          await workspacePermissionGrants(userId, {
+            apiKeyPermissions,
+            workspaceIds: [asset.workspaceId],
+          })
+        ).allows(asset.workspaceId, { project: ["update"] });
+    if (!visible) throw new HTTPException(404, { message: "Asset not found" });
+  }
   const grants = await workspacePermissionGrants(userId, {
     apiKeyPermissions,
     workspaceIds: [asset.workspaceId],

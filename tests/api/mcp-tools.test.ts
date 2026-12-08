@@ -111,6 +111,49 @@ describe("MCP tool catalog", () => {
     expect(lastRequest().url).toBe("http://api.test/api/column/p1");
   });
 
+  it("lists, reads and creates project pages", async () => {
+    await call("list_project_pages", { projectId: "p1" });
+    expect(lastRequest().url).toBe(
+      "http://api.test/api/project-page/project/p1",
+    );
+
+    await call("get_project_page", { pageId: "pg1" });
+    expect(lastRequest().url).toBe("http://api.test/api/project-page/pg1");
+
+    await call("create_project_page", {
+      projectId: "p1",
+      title: "Spec",
+      content: "# Spec",
+      parentId: "pg1",
+    });
+    expect(lastRequest()).toMatchObject({
+      url: "http://api.test/api/project-page/project/p1",
+      method: "POST",
+      body: { title: "Spec", content: "# Spec", parentId: "pg1" },
+    });
+  });
+
+  it("updates a page against the version it was given", async () => {
+    await call("update_project_page", {
+      pageId: "pg1",
+      content: "new",
+      version: 3,
+    });
+    expect(apiFetch).toHaveBeenCalledTimes(1);
+    expect(lastRequest()).toMatchObject({
+      url: "http://api.test/api/project-page/pg1",
+      method: "PUT",
+      body: { content: "new", version: 3 },
+    });
+  });
+
+  it("reads the current version when updating without one", async () => {
+    apiFetch.mockResolvedValueOnce(Response.json({ version: 7 }));
+    await call("update_project_page", { pageId: "pg1", title: "Renamed" });
+    expect(apiFetch).toHaveBeenCalledTimes(2);
+    expect(lastRequest().body).toEqual({ title: "Renamed", version: 7 });
+  });
+
   it("reads custom field definitions and task values", async () => {
     await call("list_project_custom_fields", { projectId: "p1" });
     expect(lastRequest().url).toBe(

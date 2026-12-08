@@ -16,6 +16,7 @@ import { useGoToProjectView } from "@/components/project/views/use-go-to-project
 import { useProjectViewShortcuts } from "@/components/project/views/use-project-view-shortcuts";
 import { useTasksView } from "@/components/project/views/use-tasks-view";
 import { viewLocation } from "@/components/project/views/view-location";
+import { PAGES_ROUTE } from "@/components/project/pages/page-routes";
 import CreateProjectModal from "@/components/shared/modals/create-project-modal";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import {
@@ -26,6 +27,7 @@ import {
 } from "@/components/ui/tooltip";
 import useGetProject from "@/hooks/queries/project/use-get-project";
 import { useProjectWebSocket } from "@/hooks/use-project-websocket";
+import { useShortcut } from "@/lib/shortcuts/use-shortcut";
 import { cn } from "@/lib/cn";
 import { pluginLayoutId } from "@/lib/plugins/plugin-layout-id";
 import { usePluginViewShortcuts } from "@/lib/plugins/runtime/use-plugin-view-shortcuts";
@@ -49,6 +51,8 @@ type ProjectLayoutProps = {
   activeView?: ProjectRoute;
   boardLayout?: BoardLayout;
   tasksReturnTo?: TaskLayout;
+  /** The Pages section keeps the project header but isn't a task view. */
+  pagesActive?: boolean;
 };
 
 export default function ProjectLayout({
@@ -62,6 +66,7 @@ export default function ProjectLayout({
   activeView,
   boardLayout,
   tasksReturnTo,
+  pagesActive = false,
 }: ProjectLayoutProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -100,6 +105,11 @@ export default function ProjectLayout({
     currentRoute: resolvedRoute,
   });
   useProjectViewShortcuts(goToView, currentView, tasksView, showViews);
+  useShortcut(
+    "goToPages",
+    () => navigate({ to: PAGES_ROUTE, params: { workspaceId, projectId } }),
+    { enabled: showViews && !pagesActive },
+  );
   usePluginViewShortcuts(
     pluginViews,
     (view) => goToView(pluginLayoutId(view)),
@@ -107,6 +117,13 @@ export default function ProjectLayout({
   );
 
   const handleProjectSwitch = (nextProjectId: string) => {
+    if (pagesActive) {
+      navigate({
+        to: PAGES_ROUTE,
+        params: { workspaceId, projectId: nextProjectId },
+      });
+      return;
+    }
     navigate(viewLocation(resolvedRoute, workspaceId, nextProjectId));
   };
 
@@ -173,6 +190,7 @@ export default function ProjectLayout({
                 currentView={currentView}
                 tasksView={tasksView}
                 onSelect={goToView}
+                pagesActive={pagesActive}
               />
             )}
             {summary}

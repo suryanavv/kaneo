@@ -14,6 +14,7 @@ import PageTitle from "@/components/page-title";
 import { BoardLoadError } from "@/components/project/board-load-error";
 import { TaskDisplayOptions } from "@/components/project/display/task-display-options";
 import { ActiveFiltersBar } from "@/components/project/task-filters/active-filters-bar";
+import { SavedViewsMenu } from "@/components/project/saved-views/saved-views-menu";
 import { ProjectToolbar } from "@/components/project/toolbar/project-toolbar";
 import { TaskCount } from "@/components/project/toolbar/task-count";
 import { useProjectTaskView } from "@/components/project/toolbar/use-project-task-view";
@@ -134,6 +135,17 @@ function RouteComponent() {
       toolbar={
         <ProjectToolbar
           view={view}
+          views={
+            <SavedViewsMenu
+              workspaceId={workspaceId}
+              projectId={projectId}
+              currentRoute="backlog"
+              currentView="backlog"
+              controls={view.filters}
+              sort={sort}
+              onSortChange={setSort}
+            />
+          }
           actions={
             <BacklogToolbarActions
               onPlan={() => setIsTaskModalOpen(true)}

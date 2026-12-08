@@ -11,6 +11,7 @@ import {
 import { canAccessProject } from "../../project-access/can-access-project";
 import { projectAccessCondition } from "../../project-access/project-access-condition";
 import { escapeLikePattern } from "../like-pattern";
+import { searchPages } from "./search-pages";
 import { TASK_SHORT_ID_PATTERN } from "../task-short-id";
 
 type SearchParams = {
@@ -23,7 +24,8 @@ type SearchParams = {
     | "projects"
     | "workspaces"
     | "comments"
-    | "activities";
+    | "activities"
+    | "pages";
   workspaceId?: string;
   projectId?: string;
   limit?: number;
@@ -31,7 +33,7 @@ type SearchParams = {
 
 type SearchResult = {
   id: string;
-  type: "task" | "project" | "workspace" | "comment" | "activity";
+  type: "task" | "project" | "workspace" | "comment" | "activity" | "page";
   title: string;
   description?: string;
   content?: string;
@@ -304,6 +306,18 @@ async function globalSearch(params: SearchParams): Promise<{
         status: task.status,
       });
     }
+  }
+
+  if (type === "all" || type === "pages") {
+    results.push(
+      ...(await searchPages({
+        query,
+        userId: resolvedUserId,
+        workspaceFilter,
+        projectId,
+        limit,
+      })),
+    );
   }
 
   if (type === "all" || type === "projects") {

@@ -27,6 +27,8 @@ import project from "./project";
 import search from "./search";
 import slackIntegration from "./slack-integration";
 import task from "./task";
+import projectPages from "./project-pages";
+import projectSavedViews from "./project-saved-views";
 import taskRelation from "./task-relation";
 import tangledIntegration from "./tangled-integration";
 import telegramIntegration from "./telegram-integration";
@@ -44,6 +46,11 @@ export function registerAuthenticatedRoutes(api: OpenAPIHono<ApiEnvironment>) {
   const calendarFeedApi = api.route("/calendar-feed", calendarFeed);
   const taskApi = api.route("/task", task);
   const columnApi = api.route("/column", column);
+  const projectPageApi = api.route("/project-page", projectPages);
+  const projectSavedViewApi = api.route(
+    "/project-saved-view",
+    projectSavedViews,
+  );
   const activityApi = api.route("/activity", activity);
   const commentApi = api.route("/comment", comment);
   const timeEntryApi = api.route("/time-entry", timeEntry);
@@ -116,6 +123,8 @@ export function registerAuthenticatedRoutes(api: OpenAPIHono<ApiEnvironment>) {
     calendarFeedApi,
     taskApi,
     columnApi,
+    projectPageApi,
+    projectSavedViewApi,
     activityApi,
     commentApi,
     timeEntryApi,

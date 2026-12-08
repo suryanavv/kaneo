@@ -7,6 +7,7 @@ const projectMessageFields = {
   targetTaskId: v.optional(v.string()),
   linksChanged: v.optional(v.boolean()),
   taskTitleChanged: v.optional(v.boolean()),
+  pageId: v.optional(v.string()),
 };
 
 export const projectMessageSchema = v.union([
@@ -14,9 +15,11 @@ export const projectMessageSchema = v.union([
     ...projectMessageFields,
     type: v.picklist([
       "COMMENT_UPDATED",
+      "PAGES_UPDATED",
       "PROJECT_MEMBERS_UPDATED",
       "PROJECT_MOVED",
       "PROJECT_UPDATED",
+      "SAVED_VIEWS_UPDATED",
       "TASK_CREATED",
       "TASK_DELETED",
       "TASK_LABEL_UPDATED",

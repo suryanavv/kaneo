@@ -24,6 +24,7 @@ import {
   CommandPanel,
   CommandSeparator,
 } from "@/components/ui/command";
+import { PAGE_ROUTE } from "@/components/project/pages/page-routes";
 import useGlobalSearch from "@/hooks/queries/search/use-global-search";
 import useActiveWorkspace from "@/hooks/queries/workspace/use-active-workspace";
 
@@ -32,7 +33,7 @@ type SearchResultItem = {
   title: string;
   description?: string;
   content?: string;
-  type: "task" | "project" | "workspace" | "comment" | "activity";
+  type: "task" | "project" | "workspace" | "comment" | "activity" | "page";
   projectId?: string;
   workspaceId?: string;
   taskNumber?: number;
@@ -111,6 +112,18 @@ function SearchCommandMenu({ open, setOpen }: SearchCommandMenuProps) {
           });
         }
         break;
+      case "page":
+        if (item.projectId && item.id && workspace?.id) {
+          navigate({
+            to: PAGE_ROUTE,
+            params: {
+              workspaceId: workspace.id,
+              projectId: item.projectId,
+              pageId: item.id,
+            },
+          });
+        }
+        break;
       case "comment":
       case "activity":
         if (item.projectId && item.id && workspace?.id) {
@@ -168,6 +181,8 @@ function SearchCommandMenu({ open, setOpen }: SearchCommandMenuProps) {
           return t("navigation:search.groups.comment");
         case "activity":
           return t("navigation:search.groups.activity");
+        case "page":
+          return t("navigation:search.groups.page");
         default:
           return t("navigation:search.groups.fallback");
       }

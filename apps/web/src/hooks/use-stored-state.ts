@@ -20,6 +20,13 @@ function readStored<T>(
   }
 }
 
+/** Write a value the way `useStoredState` stores it, for the next reader. */
+export function writeStoredState(key: string, value: unknown) {
+  try {
+    window.localStorage.setItem(key, JSON.stringify(value));
+  } catch {}
+}
+
 export function useStoredState<T>(
   key: string | null,
   parse: (raw: unknown) => T,

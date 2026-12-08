@@ -1,0 +1,47 @@
+---
+title: "Pages"
+description: "Write specs, notes and docs inside a project, next to its tasks."
+---
+
+Open **Pages** at the top of a project (or press **G** then **D**) to keep documents with the work they describe. Pages use the same editor as task descriptions, with headings, lists, checklists, tables, code blocks, images and mentions.
+
+## Create and organize pages
+
+Choose **+** above the page list, then **New page**. Pages save automatically as you type.
+
+- **Nest pages.** Open a page's **⋯** menu and choose **Add sub-page**. Pages can be nested up to ten levels deep.
+- **Reorder.** Drag a page within its group, or use **Move to…** to put it under another page or at the top level.
+- **Add an icon.** Select the icon area above the title and type or paste an emoji.
+- **Share a link.** Choose **Copy link** from the page menu. Only people who can see the page can open it.
+
+Deleting a page also deletes every page inside it, along with its uploaded images. This can't be undone.
+
+## Who can see and edit pages
+
+| | Project pages | Private pages |
+|---|---|---|
+| Read | Everyone who can see the project's tasks | Only the person who created it |
+| Edit, move, lock | Anyone who can edit tasks | Only the person who created it |
+| Delete | Its creator, or anyone who can delete tasks | Only the person who created it |
+
+Viewers can read project pages but can't change them. Page images are never public, even in a public project.
+
+### Private pages
+
+Choose **New private page** to draft something only you can see. Its sub-pages are private too, and private pages don't appear in other people's search results.
+
+When it's ready, open the page menu on the top-level page and choose **Share with project**. If you share a page and other people add sub-pages, it can't be made private again while it contains their pages.
+
+If the creator's account is removed, project admins can see and delete their private pages so nothing is left unreachable.
+
+## Lock a page
+
+Choose **Lock page** to prevent accidental edits to a finished document. Anyone who can edit pages can unlock it again.
+
+## Editing at the same time
+
+Changes saved by other people appear automatically while you aren't editing. If someone saves a newer version while you are typing, Kaneo keeps your text and asks whether to **Load their version** or **Keep my version**. Pages don't support live co-editing yet, so agree who is editing a long document.
+
+## Search, API and MCP
+
+Pages appear in search (press **/**) by title and content. They're available through the `project-page` API routes and the `list_project_pages`, `get_project_page`, `create_project_page` and `update_project_page` MCP tools. Updates require the page's current `version`, so an outdated client gets a conflict instead of overwriting newer work.

@@ -7,6 +7,7 @@ import { PluginBoundary } from "@/components/plugins/plugin-boundary";
 import { PluginLayoutDisplay } from "@/components/plugins/plugin-layout-display";
 import { PluginPageStatus } from "@/components/plugins/plugin-page-status";
 import { ActiveFiltersBar } from "@/components/project/task-filters/active-filters-bar";
+import { SavedViewsMenu } from "@/components/project/saved-views/saved-views-menu";
 import { ProjectToolbar } from "@/components/project/toolbar/project-toolbar";
 import { TaskCount } from "@/components/project/toolbar/task-count";
 import { useProjectTaskView } from "@/components/project/toolbar/use-project-task-view";
@@ -81,6 +82,15 @@ function RouteComponent() {
       toolbar={
         <ProjectToolbar
           view={view}
+          views={
+            <SavedViewsMenu
+              workspaceId={workspaceId}
+              projectId={projectId}
+              currentRoute={layoutId}
+              currentView={layoutId}
+              controls={view.filters}
+            />
+          }
           display={
             <PluginLayoutDisplay
               workspaceId={workspaceId}

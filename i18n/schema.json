@@ -12039,6 +12039,9 @@
 						"projects": {
 							"type": "string"
 						},
+						"projectPages": {
+							"type": "string"
+						},
 						"search": {
 							"type": "string"
 						},
@@ -12096,6 +12099,7 @@
 						"suggestions",
 						"commands",
 						"projects",
+						"projectPages",
 						"search",
 						"members",
 						"createTask",
@@ -12234,6 +12238,9 @@
 								},
 								"fallback": {
 									"type": "string"
+								},
+								"page": {
+									"type": "string"
 								}
 							},
 							"required": [
@@ -12242,7 +12249,8 @@
 								"workspace",
 								"comment",
 								"activity",
-								"fallback"
+								"fallback",
+								"page"
 							]
 						}
 					},
@@ -12448,6 +12456,9 @@
 									"type": "string"
 								},
 								"goToBacklog": {
+									"type": "string"
+								},
+								"goToPages": {
 									"type": "string"
 								},
 								"goToProject": {
@@ -12700,6 +12711,7 @@
 								"goToSettings",
 								"goToTasks",
 								"goToBacklog",
+								"goToPages",
 								"goToProject",
 								"openTask",
 								"openProject",
@@ -16451,6 +16463,428 @@
 						"durationMinutes",
 						"durationHoursMinutes"
 					]
+				},
+				"pages": {
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"title": {
+							"type": "string"
+						},
+						"pageTitle": {
+							"type": "string"
+						},
+						"newPage": {
+							"type": "string"
+						},
+						"newPrivatePage": {
+							"type": "string"
+						},
+						"untitled": {
+							"type": "string"
+						},
+						"titleLabel": {
+							"type": "string"
+						},
+						"contentPlaceholder": {
+							"type": "string"
+						},
+						"readOnly": {
+							"type": "string"
+						},
+						"addSubpage": {
+							"type": "string"
+						},
+						"moveTo": {
+							"type": "string"
+						},
+						"lock": {
+							"type": "string"
+						},
+						"unlock": {
+							"type": "string"
+						},
+						"locked": {
+							"type": "string"
+						},
+						"makePrivate": {
+							"type": "string"
+						},
+						"makeShared": {
+							"type": "string"
+						},
+						"private": {
+							"type": "string"
+						},
+						"privateHint": {
+							"type": "string"
+						},
+						"copyLink": {
+							"type": "string"
+						},
+						"linkCopied": {
+							"type": "string"
+						},
+						"delete": {
+							"type": "string"
+						},
+						"actions": {
+							"type": "string"
+						},
+						"dragHandle": {
+							"type": "string"
+						},
+						"expand": {
+							"type": "string"
+						},
+						"collapse": {
+							"type": "string"
+						},
+						"empty": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"tree": {
+									"type": "string"
+								},
+								"title": {
+									"type": "string"
+								},
+								"description": {
+									"type": "string"
+								}
+							},
+							"required": ["tree", "title", "description"]
+						},
+						"notFound": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"title": {
+									"type": "string"
+								},
+								"description": {
+									"type": "string"
+								}
+							},
+							"required": ["title", "description"]
+						},
+						"icon": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"label": {
+									"type": "string"
+								},
+								"add": {
+									"type": "string"
+								},
+								"placeholder": {
+									"type": "string"
+								},
+								"remove": {
+									"type": "string"
+								},
+								"save": {
+									"type": "string"
+								}
+							},
+							"required": ["label", "add", "placeholder", "remove", "save"]
+						},
+						"save": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"saving": {
+									"type": "string"
+								},
+								"saved": {
+									"type": "string"
+								},
+								"failed": {
+									"type": "string"
+								},
+								"retry": {
+									"type": "string"
+								}
+							},
+							"required": ["saving", "saved", "failed", "retry"]
+						},
+						"conflict": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"title": {
+									"type": "string"
+								},
+								"description": {
+									"type": "string"
+								},
+								"reload": {
+									"type": "string"
+								},
+								"keepMine": {
+									"type": "string"
+								}
+							},
+							"required": ["title", "description", "reload", "keepMine"]
+						},
+						"lockedConflict": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"title": {
+									"type": "string"
+								},
+								"description": {
+									"type": "string"
+								},
+								"unlockAndSave": {
+									"type": "string"
+								}
+							},
+							"required": ["title", "description", "unlockAndSave"]
+						},
+						"moveDialog": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"title": {
+									"type": "string"
+								},
+								"description": {
+									"type": "string"
+								},
+								"topLevel": {
+									"type": "string"
+								},
+								"empty": {
+									"type": "string"
+								}
+							},
+							"required": ["title", "description", "topLevel", "empty"]
+						},
+						"deleteDialog": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"title": {
+									"type": "string"
+								},
+								"description": {
+									"type": "string"
+								},
+								"deleting": {
+									"type": "string"
+								}
+							},
+							"required": ["title", "description", "deleting"]
+						},
+						"errors": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"load": {
+									"type": "string"
+								},
+								"create": {
+									"type": "string"
+								},
+								"move": {
+									"type": "string"
+								},
+								"update": {
+									"type": "string"
+								},
+								"delete": {
+									"type": "string"
+								}
+							},
+							"required": ["load", "create", "move", "update", "delete"]
+						}
+					},
+					"required": [
+						"title",
+						"pageTitle",
+						"newPage",
+						"newPrivatePage",
+						"untitled",
+						"titleLabel",
+						"contentPlaceholder",
+						"readOnly",
+						"addSubpage",
+						"moveTo",
+						"lock",
+						"unlock",
+						"locked",
+						"makePrivate",
+						"makeShared",
+						"private",
+						"privateHint",
+						"copyLink",
+						"linkCopied",
+						"delete",
+						"actions",
+						"dragHandle",
+						"expand",
+						"collapse",
+						"empty",
+						"notFound",
+						"icon",
+						"save",
+						"conflict",
+						"lockedConflict",
+						"moveDialog",
+						"deleteDialog",
+						"errors"
+					]
+				},
+				"savedViews": {
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"title": {
+							"type": "string"
+						},
+						"shared": {
+							"type": "string"
+						},
+						"personal": {
+							"type": "string"
+						},
+						"empty": {
+							"type": "string"
+						},
+						"saveNew": {
+							"type": "string"
+						},
+						"update": {
+							"type": "string"
+						},
+						"rename": {
+							"type": "string"
+						},
+						"share": {
+							"type": "string"
+						},
+						"unshare": {
+							"type": "string"
+						},
+						"delete": {
+							"type": "string"
+						},
+						"deselect": {
+							"type": "string"
+						},
+						"modified": {
+							"type": "string"
+						},
+						"saved": {
+							"type": "string"
+						},
+						"updated": {
+							"type": "string"
+						},
+						"dialog": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"createTitle": {
+									"type": "string"
+								},
+								"renameTitle": {
+									"type": "string"
+								},
+								"nameLabel": {
+									"type": "string"
+								},
+								"namePlaceholder": {
+									"type": "string"
+								},
+								"shareLabel": {
+									"type": "string"
+								},
+								"save": {
+									"type": "string"
+								},
+								"saving": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"createTitle",
+								"renameTitle",
+								"nameLabel",
+								"namePlaceholder",
+								"shareLabel",
+								"save",
+								"saving"
+							]
+						},
+						"deleteDialog": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"title": {
+									"type": "string"
+								},
+								"description": {
+									"type": "string"
+								},
+								"sharedDescription": {
+									"type": "string"
+								},
+								"confirm": {
+									"type": "string"
+								},
+								"deleting": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"title",
+								"description",
+								"sharedDescription",
+								"confirm",
+								"deleting"
+							]
+						},
+						"errors": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"load": {
+									"type": "string"
+								},
+								"save": {
+									"type": "string"
+								},
+								"delete": {
+									"type": "string"
+								}
+							},
+							"required": ["load", "save", "delete"]
+						}
+					},
+					"required": [
+						"title",
+						"shared",
+						"personal",
+						"empty",
+						"saveNew",
+						"update",
+						"rename",
+						"share",
+						"unshare",
+						"delete",
+						"deselect",
+						"modified",
+						"saved",
+						"updated",
+						"dialog",
+						"deleteDialog",
+						"errors"
+					]
 				}
 			},
 			"required": [
@@ -16502,7 +16936,9 @@
 				"due",
 				"datePicker",
 				"dateFilter",
-				"timeTracking"
+				"timeTracking",
+				"pages",
+				"savedViews"
 			]
 		},
 		"invitations": {

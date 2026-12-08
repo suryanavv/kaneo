@@ -14,6 +14,7 @@ import { BoardRefreshError } from "@/components/project/board-refresh-error";
 import { DisplaySection } from "@/components/project/display/display-section";
 import { TaskDisplayOptions } from "@/components/project/display/task-display-options";
 import { ActiveFiltersBar } from "@/components/project/task-filters/active-filters-bar";
+import { SavedViewsMenu } from "@/components/project/saved-views/saved-views-menu";
 import { ProjectToolbar } from "@/components/project/toolbar/project-toolbar";
 import { TaskCount } from "@/components/project/toolbar/task-count";
 import { useProjectTaskView } from "@/components/project/toolbar/use-project-task-view";
@@ -144,6 +145,17 @@ function RouteComponent() {
       toolbar={
         <ProjectToolbar
           view={view}
+          views={
+            <SavedViewsMenu
+              workspaceId={workspaceId}
+              projectId={projectId}
+              currentRoute="board"
+              currentView={viewMode}
+              controls={filters}
+              sort={sort}
+              onSortChange={setSort}
+            />
+          }
           display={
             <>
               <DisplaySection>

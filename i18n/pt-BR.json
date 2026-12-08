@@ -2999,7 +2999,8 @@
 				"open": "Abrir",
 				"close": "Fechar"
 			},
-			"plugins": "Plug-ins"
+			"plugins": "Plug-ins",
+			"projectPages": "Project pages"
 		},
 		"sidebar": {
 			"projects": "Projetos",
@@ -3033,7 +3034,8 @@
 				"workspace": "Espaços de trabalho",
 				"comment": "Comentários",
 				"activity": "Atividades",
-				"fallback": "Resultados"
+				"fallback": "Resultados",
+				"page": "Pages"
 			}
 		},
 		"settingsLayout": {
@@ -3168,7 +3170,8 @@
 				"editorNumberedList": "Lista numerada",
 				"editorCodeBlock": "Bloco de código",
 				"editorUndo": "Desfazer",
-				"editorRedo": "Refazer"
+				"editorRedo": "Refazer",
+				"goToPages": "Go to pages"
 			},
 			"title": "Atalhos de teclado",
 			"searchPlaceholder": "Buscar por ação ou tecla",
@@ -4022,6 +4025,120 @@
 			"durationSeconds": "{{seconds, number}}s",
 			"durationMinutes": "{{minutes, number}}min",
 			"durationHoursMinutes": "{{hours, number}}h {{minutes, number}}min"
+		},
+		"pages": {
+			"actions": "Actions for {{title}}",
+			"addSubpage": "Add sub-page",
+			"collapse": "Collapse {{title}}",
+			"conflict": {
+				"description": "Someone saved a newer version while you were editing. Your changes aren't saved yet.",
+				"keepMine": "Keep my version",
+				"reload": "Load their version",
+				"title": "This page changed elsewhere"
+			},
+			"contentPlaceholder": "Write something, or type / for commands",
+			"copyLink": "Copy link",
+			"delete": "Delete page",
+			"deleteDialog": {
+				"deleting": "Deleting…",
+				"description": "This deletes the page and every page inside it. This can't be undone.",
+				"title": "Delete “{{title}}”?"
+			},
+			"dragHandle": "Reorder {{title}}",
+			"empty": {
+				"description": "Write specs, notes and docs next to your tasks. Pick a page on the left, or create one with +.",
+				"title": "Pages for this project",
+				"tree": "No pages yet."
+			},
+			"errors": {
+				"create": "Couldn't create the page.",
+				"delete": "Couldn't delete the page.",
+				"load": "Couldn't load pages.",
+				"move": "Couldn't move the page.",
+				"update": "Couldn't update the page."
+			},
+			"expand": "Expand {{title}}",
+			"icon": {
+				"add": "Add icon",
+				"label": "Page icon",
+				"placeholder": "Type or paste an emoji",
+				"remove": "Remove",
+				"save": "Save"
+			},
+			"linkCopied": "Link copied",
+			"lock": "Lock page",
+			"locked": "Locked",
+			"lockedConflict": {
+				"description": "Someone locked the page while you were editing. Your changes aren't saved yet.",
+				"title": "This page was locked",
+				"unlockAndSave": "Unlock and save"
+			},
+			"makePrivate": "Make private",
+			"makeShared": "Share with project",
+			"moveDialog": {
+				"description": "Choose where to put this page and its sub-pages.",
+				"empty": "There's nowhere else to move this page.",
+				"title": "Move “{{title}}”",
+				"topLevel": "Top level"
+			},
+			"moveTo": "Move to…",
+			"newPage": "New page",
+			"newPrivatePage": "New private page",
+			"notFound": {
+				"description": "It was deleted, or it's someone's private page.",
+				"title": "Page not available"
+			},
+			"pageTitle": "{{name}} pages",
+			"private": "Private",
+			"privateHint": "Only you can see this page and its sub-pages.",
+			"readOnly": "View only",
+			"save": {
+				"failed": "Couldn't save",
+				"retry": "Retry",
+				"saved": "Saved",
+				"saving": "Saving…"
+			},
+			"title": "Pages",
+			"titleLabel": "Page title",
+			"unlock": "Unlock",
+			"untitled": "Untitled"
+		},
+		"savedViews": {
+			"delete": "Delete view…",
+			"deleteDialog": {
+				"confirm": "Delete view",
+				"deleting": "Deleting…",
+				"description": "Deleting a view doesn't change any tasks.",
+				"sharedDescription": "This removes the view for everyone in the project. It doesn't change any tasks.",
+				"title": "Delete “{{name}}”?"
+			},
+			"deselect": "Stop using this view",
+			"dialog": {
+				"createTitle": "Save view",
+				"nameLabel": "Name",
+				"namePlaceholder": "For example, My open bugs",
+				"renameTitle": "Rename view",
+				"save": "Save",
+				"saving": "Saving…",
+				"shareLabel": "Share with everyone in this project"
+			},
+			"empty": "No saved views yet.",
+			"errors": {
+				"delete": "Couldn't delete the view.",
+				"load": "Couldn't load saved views.",
+				"save": "Couldn't save the view."
+			},
+			"modified": "Changed since it was saved",
+			"personal": "Personal",
+			"rename": "Rename…",
+			"saved": "View saved",
+			"saveNew": "Save current view…",
+			"share": "Share with project",
+			"shared": "Shared",
+			"title": "Views",
+			"unshare": "Make personal",
+			"update": "Update “{{name}}”",
+			"updated": "View updated"
 		}
 	},
 	"invitations": {

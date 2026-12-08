@@ -105,6 +105,9 @@ vi.mock("@/components/project/toolbar/project-toolbar", () => ({
     <section aria-label="Display">{display}</section>
   ),
 }));
+vi.mock("@/components/project/saved-views/saved-views-menu", () => ({
+  SavedViewsMenu: () => null,
+}));
 vi.mock("@/components/project/views/layout-switch", () => ({
   LayoutSwitch: ({ currentView }: { currentView: string }) => (
     <p>{`Layout ${currentView}`}</p>

@@ -13,6 +13,7 @@ import { CalendarDisplayOptions } from "@/components/project/display/calendar-di
 import { DisplaySection } from "@/components/project/display/display-section";
 import { WeekStartControl } from "@/components/project/display/week-start-control";
 import { ActiveFiltersBar } from "@/components/project/task-filters/active-filters-bar";
+import { SavedViewsMenu } from "@/components/project/saved-views/saved-views-menu";
 import { ProjectToolbar } from "@/components/project/toolbar/project-toolbar";
 import { TaskCount } from "@/components/project/toolbar/task-count";
 import { useProjectTaskView } from "@/components/project/toolbar/use-project-task-view";
@@ -156,6 +157,15 @@ function RouteComponent() {
       toolbar={
         <ProjectToolbar
           view={view}
+          views={
+            <SavedViewsMenu
+              workspaceId={workspaceId}
+              projectId={projectId}
+              currentRoute="calendar"
+              currentView="calendar"
+              controls={view.filters}
+            />
+          }
           display={
             <>
               <DisplaySection>
