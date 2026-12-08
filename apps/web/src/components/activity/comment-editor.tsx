@@ -907,7 +907,9 @@ export default function CommentEditor({
 
   useEffect(() => {
     if (!editor) return;
-    editor.setEditable(!readOnly && !disabled);
+    // Toggling editability doesn't change the document, so don't emit an
+    // update: before hydration that would report an empty value as an edit.
+    editor.setEditable(!readOnly && !disabled, false);
   }, [disabled, editor, readOnly]);
 
   useEffect(() => {
