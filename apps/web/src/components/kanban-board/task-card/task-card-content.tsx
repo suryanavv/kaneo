@@ -37,6 +37,7 @@ import { useUserPreferencesStore } from "@/store/user-preferences";
 import type Task from "@/types/task";
 import TaskCardContextMenuContent from "../task-card-context-menu/task-card-context-menu-content";
 import { useTaskCardClick } from "./use-task-card-click";
+import { EditableTaskTitle } from "@/components/shared/inline-title-editor/editable-task-title";
 import { useTouchDragMenu } from "./use-touch-drag-menu";
 
 type TaskCardContentProps = {
@@ -192,7 +193,10 @@ function TaskCardContent({
                   : "font-medium text-board-title",
               )}
             >
-              {task.title}
+              <EditableTaskTitle
+                task={task}
+                editorClassName="w-full px-1 text-[13px]"
+              />
             </div>
 
             {!taskIsCompleted && (

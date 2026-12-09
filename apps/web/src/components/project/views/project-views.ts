@@ -3,6 +3,7 @@ import {
   CalendarDays,
   Rows3,
   SquareKanban,
+  Table2,
   SquircleDashed,
 } from "lucide-react";
 import {
@@ -14,12 +15,13 @@ import type { TaskLayout } from "@/store/user-preferences";
 export type ProjectView =
   | "board"
   | "list"
+  | "table"
   | "backlog"
   | "calendar"
   | PluginLayoutId;
 
 export type ProjectRoute = "board" | "backlog" | "calendar" | PluginLayoutId;
-export type BoardLayout = "board" | "list";
+export type BoardLayout = "board" | "list" | "table";
 
 export const PROJECT_ROUTE_PATHS = {
   board: "/dashboard/workspace/$workspaceId/project/$projectId/board",
@@ -46,6 +48,11 @@ export const PROJECT_VIEWS: ReadonlyArray<{
     icon: Rows3,
   },
   {
+    id: "table",
+    labelKey: "tasks:view.table",
+    icon: Table2,
+  },
+  {
     id: "backlog",
     labelKey: "tasks:view.backlog",
     icon: SquircleDashed,
@@ -58,12 +65,12 @@ export const PROJECT_VIEWS: ReadonlyArray<{
 ];
 
 export function routeForView(view: ProjectView): ProjectRoute {
-  return view === "list" ? "board" : view;
+  return view === "list" || view === "table" ? "board" : view;
 }
 
 export function resolveProjectView(
   route: ProjectRoute,
-  viewMode: "board" | "list",
+  viewMode: BoardLayout,
 ): ProjectView {
   return route === "board" ? viewMode : route;
 }
@@ -72,6 +79,7 @@ export function parseTaskLayout(value: unknown): TaskLayout | undefined {
   if (
     value === "board" ||
     value === "list" ||
+    value === "table" ||
     value === "calendar" ||
     isPluginLayoutId(value)
   ) {
@@ -80,7 +88,9 @@ export function parseTaskLayout(value: unknown): TaskLayout | undefined {
 }
 
 export function parseBoardLayout(value: unknown): BoardLayout | undefined {
-  return value === "board" || value === "list" ? value : undefined;
+  return value === "board" || value === "list" || value === "table"
+    ? value
+    : undefined;
 }
 
 export const TASK_LAYOUTS = PROJECT_VIEWS.filter(
@@ -89,7 +99,7 @@ export const TASK_LAYOUTS = PROJECT_VIEWS.filter(
 
 export function tasksViewFor(
   taskLayout: TaskLayout,
-  viewMode: "board" | "list",
+  viewMode: BoardLayout,
   pluginLayouts: readonly PluginLayoutId[],
 ): ProjectView {
   if (taskLayout === "calendar") return taskLayout;

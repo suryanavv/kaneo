@@ -1203,7 +1203,8 @@
 			"priority": "Priority",
 			"projectBackgrounds": "Project backgrounds",
 			"projectBackgroundsDescription": "Show the image a project sets behind its board.",
-			"advancedTitle": "Advanced"
+			"advancedTitle": "Advanced",
+			"table": "Table"
 		},
 		"managedProfile": {
 			"note": "Managed by your organization.",
@@ -3348,7 +3349,8 @@
 			"list": "List",
 			"backlog": "Backlog",
 			"gantt": "Gantt",
-			"heading": "View"
+			"heading": "View",
+			"table": "Table"
 		},
 		"common": {
 			"selectTask": "Select task",
@@ -3950,6 +3952,32 @@
 			"durationSeconds": "{{seconds, number}}s",
 			"durationMinutes": "{{minutes, number}}m",
 			"durationHoursMinutes": "{{hours, number}}h {{minutes, number}}m"
+		},
+		"inlineCreate": {
+			"newTask": "New task",
+			"placeholder": "Type a title and press Enter",
+			"openFullForm": "Open in full form (Shift+Enter)",
+			"requiredFields": "This project has required fields. Fill them in to create the task.",
+			"createError": "Couldn't create the task."
+		},
+		"inlineRename": {
+			"action": "Rename",
+			"label": "Task title",
+			"error": "Couldn't rename the task."
+		},
+		"table": {
+			"empty": "Empty",
+			"resizeColumn": "Resize the {{column}} column",
+			"columns": {
+				"title": "Title",
+				"status": "Status",
+				"priority": "Priority",
+				"assignee": "Assignee",
+				"labels": "Labels",
+				"startDate": "Start date",
+				"dueDate": "Due date",
+				"created": "Created"
+			}
 		}
 	},
 	"invitations": {

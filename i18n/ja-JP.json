@@ -765,7 +765,8 @@
 			"priority": "優先度",
 			"projectBackgrounds": "Project backgrounds",
 			"projectBackgroundsDescription": "プロジェクトがボードの背景に設定した画像を表示します。",
-			"advancedTitle": "詳細設定"
+			"advancedTitle": "詳細設定",
+			"table": "Table"
 		},
 		"managedProfile": {
 			"note": "組織によって管理されています。",
@@ -3307,7 +3308,8 @@
 			"list": "リスト",
 			"backlog": "バックログ",
 			"gantt": "ガント",
-			"heading": "ビュー"
+			"heading": "ビュー",
+			"table": "Table"
 		},
 		"common": {
 			"selectTask": "タスクを選択",
@@ -3878,6 +3880,32 @@
 			"durationSeconds": "{{seconds, number}}秒",
 			"durationMinutes": "{{minutes, number}}分",
 			"durationHoursMinutes": "{{hours, number}}時間 {{minutes, number}}分"
+		},
+		"inlineCreate": {
+			"createError": "Couldn't create the task.",
+			"newTask": "New task",
+			"openFullForm": "Open in full form (Shift+Enter)",
+			"placeholder": "Type a title and press Enter",
+			"requiredFields": "This project has required fields. Fill them in to create the task."
+		},
+		"inlineRename": {
+			"action": "Rename",
+			"error": "Couldn't rename the task.",
+			"label": "Task title"
+		},
+		"table": {
+			"columns": {
+				"assignee": "Assignee",
+				"created": "Created",
+				"dueDate": "Due date",
+				"labels": "Labels",
+				"priority": "Priority",
+				"startDate": "Start date",
+				"status": "Status",
+				"title": "Title"
+			},
+			"empty": "Empty",
+			"resizeColumn": "Resize the {{column}} column"
 		}
 	},
 	"invitations": {

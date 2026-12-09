@@ -30,6 +30,10 @@ import type Task from "@/types/task";
 import TaskCardContextMenuContent from "../kanban-board/task-card-context-menu/task-card-context-menu-content";
 import { ContextMenu, ContextMenuTrigger } from "../ui/context-menu";
 import { TaskRowBody } from "./task-row-body";
+import { focusFirstCell } from "../table-view/move-cell-focus";
+import type { TableColumn } from "../table-view/table-columns";
+import { TableRowCells } from "../table-view/table-row-cells";
+import { TableTitleCell } from "../table-view/table-title-cell";
 import { EASE_OUT_CSS } from "@/lib/motion";
 
 type TaskRowProps = {
@@ -58,6 +62,8 @@ type TaskRowProps = {
    * full opacity beside it.
    */
   isTaskDragging?: boolean;
+  /** Renders the row as an editable table row with these property columns. */
+  tableColumns?: TableColumn[];
 };
 
 function TaskRow({
@@ -70,6 +76,7 @@ function TaskRow({
   onToggleExpanded,
   reserveToggleSpace = false,
   isTaskDragging = false,
+  tableColumns,
 }: TaskRowProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -155,7 +162,8 @@ function TaskRow({
 
   const handleClick = (e: React.MouseEvent) => {
     if (!project || !task || !isOwnDomEvent(e)) return;
-    if (e.defaultPrevented) return;
+    // The second click of a double-click renames instead of closing the peek.
+    if (e.defaultPrevented || e.detail > 1) return;
 
     if (e.shiftKey) {
       e.preventDefault();
@@ -176,6 +184,11 @@ function TaskRow({
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.defaultPrevented || e.target !== e.currentTarget) return;
+    if (tableColumns && e.key === "ArrowRight") {
+      e.preventDefault();
+      focusFirstCell(e.currentTarget);
+      return;
+    }
     if (e.key === "Enter" && e.shiftKey) {
       e.preventDefault();
       selectRange(task.id);
@@ -206,6 +219,7 @@ function TaskRow({
       ref={setNodeRef}
       style={style}
       data-kaneo-sortable={isNestedRepeat ? undefined : true}
+      data-table-row={tableColumns ? true : undefined}
       className={cn(
         // The indent and the toggle sit beside the draggable region rather
         // than inside it: dnd-kit gives its activator role="button", and a
@@ -271,7 +285,8 @@ function TaskRow({
           <div
             onClick={handleClick}
             className={cn(
-              "group relative flex h-10 min-w-0 flex-1 cursor-pointer items-center gap-3 pr-3.5 outline-none transition-colors",
+              "group relative flex h-10 min-w-0 flex-1 cursor-pointer items-center outline-none transition-colors",
+              tableColumns ? "self-stretch" : "gap-3 pr-3.5",
               showToggleColumn ? "pl-2" : "pl-3.5",
               isTaskSelected ? "bg-accent/45" : "group-hover/row:bg-accent/60",
             )}
@@ -299,14 +314,28 @@ function TaskRow({
                 {t("tasks:listView.subtaskLevel", { level: depth })}
               </span>
             )}
-            <TaskRowBody
-              task={task}
-              projectSlug={projectSlug}
-              workspaceId={workspace?.id ?? ""}
-              isCompleted={taskIsCompleted}
-              assigneeName={assignee?.user?.name ?? task.assigneeName}
-              assigneeImage={assignee?.user?.image}
-            />
+            {tableColumns ? (
+              <>
+                <TableTitleCell task={task} projectSlug={projectSlug} />
+                <TableRowCells
+                  task={task}
+                  columns={tableColumns}
+                  workspaceId={workspace?.id ?? ""}
+                  isCompleted={taskIsCompleted}
+                  assigneeName={assignee?.user?.name ?? task.assigneeName}
+                  assigneeImage={assignee?.user?.image}
+                />
+              </>
+            ) : (
+              <TaskRowBody
+                task={task}
+                projectSlug={projectSlug}
+                workspaceId={workspace?.id ?? ""}
+                isCompleted={taskIsCompleted}
+                assigneeName={assignee?.user?.name ?? task.assigneeName}
+                assigneeImage={assignee?.user?.image}
+              />
+            )}
           </div>
         </ContextMenuTrigger>
 

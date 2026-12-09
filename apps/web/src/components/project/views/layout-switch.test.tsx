@@ -84,7 +84,7 @@ it("marks the current layout as pressed", () => {
   expect(
     screen.getByRole("button", { name: "tasks:calendar.title" }),
   ).toHaveAttribute("aria-pressed", "false");
-  expect(screen.getAllByRole("button")).toHaveLength(3);
+  expect(screen.getAllByRole("button")).toHaveLength(4);
 });
 
 it("switches to list in place and navigates to other layouts", () => {
@@ -106,12 +106,13 @@ it("lists layouts from plugins enabled in the project's workspace", () => {
   renderSwitch(undefined, plugins);
 
   const group = screen.getByRole("group", { name: "tasks:display.layout" });
-  expect(group.style.gridTemplateColumns).toBe("repeat(4, minmax(0, 1fr))");
+  expect(group.style.gridTemplateColumns).toBe("repeat(3, minmax(0, 1fr))");
   expect(
     screen.getAllByRole("button").map((button) => button.textContent),
   ).toEqual([
     "tasks:view.board",
     "tasks:view.list",
+    "tasks:view.table",
     "tasks:calendar.title",
     "Timeline",
   ]);

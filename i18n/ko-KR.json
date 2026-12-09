@@ -765,7 +765,8 @@
 			"priority": "우선순위",
 			"projectBackgrounds": "Project backgrounds",
 			"projectBackgroundsDescription": "프로젝트에서 보드 배경으로 설정한 이미지를 표시합니다.",
-			"advancedTitle": "고급"
+			"advancedTitle": "고급",
+			"table": "Table"
 		},
 		"managedProfile": {
 			"note": "조직에서 관리합니다.",
@@ -3307,7 +3308,8 @@
 			"list": "목록",
 			"backlog": "백로그",
 			"gantt": "간트",
-			"heading": "보기"
+			"heading": "보기",
+			"table": "Table"
 		},
 		"common": {
 			"selectTask": "작업 선택",
@@ -3878,6 +3880,32 @@
 			"durationSeconds": "{{seconds, number}}초",
 			"durationMinutes": "{{minutes, number}}분",
 			"durationHoursMinutes": "{{hours, number}}시간 {{minutes, number}}분"
+		},
+		"inlineCreate": {
+			"createError": "Couldn't create the task.",
+			"newTask": "New task",
+			"openFullForm": "Open in full form (Shift+Enter)",
+			"placeholder": "Type a title and press Enter",
+			"requiredFields": "This project has required fields. Fill them in to create the task."
+		},
+		"inlineRename": {
+			"action": "Rename",
+			"error": "Couldn't rename the task.",
+			"label": "Task title"
+		},
+		"table": {
+			"columns": {
+				"assignee": "Assignee",
+				"created": "Created",
+				"dueDate": "Due date",
+				"labels": "Labels",
+				"priority": "Priority",
+				"startDate": "Start date",
+				"status": "Status",
+				"title": "Title"
+			},
+			"empty": "Empty",
+			"resizeColumn": "Resize the {{column}} column"
 		}
 	},
 	"invitations": {

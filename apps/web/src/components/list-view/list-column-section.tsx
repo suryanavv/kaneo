@@ -7,11 +7,15 @@ import { AnimatePresence, motion } from "motion/react";
 import { Archive, ChevronRight, Plus } from "lucide-react";
 import { memo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { InlineTaskCreate } from "@/components/shared/inline-task-create/inline-task-create";
+import { useWorkspacePermission } from "@/hooks/use-workspace-permission";
 import { cn } from "@/lib/cn";
 import { getColumnIcon } from "@/lib/column";
 import { EASE_OUT } from "@/lib/motion";
 import type { SubtaskRow } from "@/lib/subtask-tree";
 import type { ProjectWithTasks } from "@/types/project";
+import { TableHeaderRow } from "../table-view/table-header-row";
+import type { TableColumn } from "../table-view/table-columns";
 import TaskRow from "./task-row";
 
 type Column = ProjectWithTasks["columns"][number];
@@ -19,12 +23,12 @@ type ColumnTask = Column["tasks"][number];
 
 type ListColumnSectionProps = {
   column: Column;
+  projectId: string;
   projectSlug: string;
   isExpanded: boolean;
   showDropIndicator: boolean;
   disableCollectionActions: boolean;
   onToggle: (columnId: string) => void;
-  onAddTask: (columnId: string) => void;
   onArchive: (column: Column) => void;
   /**
    * The section's rows in display order. A subtask keeps its own row and is
@@ -34,24 +38,30 @@ type ListColumnSectionProps = {
   onToggleTaskExpanded: (rowId: string) => void;
   relationsLoading: boolean;
   draggingTaskId: string | null;
+  tableColumns?: TableColumn[];
+  onResizeTableColumn?: (columnId: string, width: number) => void;
 };
 
 const ListColumnSection = memo(function ListColumnSection({
   column,
+  projectId,
   projectSlug,
   isExpanded,
   showDropIndicator,
   disableCollectionActions,
   onToggle,
-  onAddTask,
   onArchive,
   rows,
   onToggleTaskExpanded,
   relationsLoading,
   draggingTaskId,
+  tableColumns,
+  onResizeTableColumn,
 }: ListColumnSectionProps) {
   const { t } = useTranslation();
   const [animateExpand, setAnimateExpand] = useState(false);
+  const [isAdding, setIsAdding] = useState(false);
+  const { canCreateTasks } = useWorkspacePermission();
   const { setNodeRef } = useDroppable({
     id: column.id,
     data: { type: "column", column },
@@ -67,7 +77,9 @@ const ListColumnSection = memo(function ListColumnSection({
   return (
     <div
       className={cn(
-        "border-b border-border/50 transition-colors duration-150 overflow-auto",
+        "border-b border-border/50 transition-colors duration-150",
+        // The table scrolls sideways as a whole, not group by group.
+        !tableColumns && "overflow-auto",
         showDropIndicator && "border-l-4 border-l-ring bg-accent/35",
       )}
     >
@@ -99,15 +111,20 @@ const ListColumnSection = memo(function ListColumnSection({
         </button>
 
         <div className="flex items-center gap-1 pointer-coarse:gap-6">
-          <button
-            type="button"
-            onClick={() => onAddTask(column.id)}
-            className="touch-hitbox relative p-1 hover:bg-accent rounded text-muted-foreground hover:text-foreground transition-colors"
-            title={t("tasks:listView.addTask")}
-            aria-label={t("tasks:listView.addTask")}
-          >
-            <Plus className="w-3 h-3" />
-          </button>
+          {canCreateTasks() && (
+            <button
+              type="button"
+              onClick={() => {
+                if (!isExpanded) onToggle(column.id);
+                setIsAdding(true);
+              }}
+              className="touch-hitbox relative p-1 hover:bg-accent rounded text-muted-foreground hover:text-foreground transition-colors"
+              title={t("tasks:listView.addTask")}
+              aria-label={t("tasks:listView.addTask")}
+            >
+              <Plus className="w-3 h-3" />
+            </button>
+          )}
 
           {column.isFinal && column.tasks.length > 0 && (
             <button
@@ -133,6 +150,15 @@ const ListColumnSection = memo(function ListColumnSection({
               "transition-[translate,opacity] duration-150 ease-out starting:-translate-y-1 starting:opacity-0 motion-reduce:starting:translate-y-0",
           )}
         >
+          {tableColumns && column.tasks.length > 0 && (
+            <TableHeaderRow
+              columns={tableColumns}
+              onResize={(columnId, width) =>
+                onResizeTableColumn?.(columnId, width)
+              }
+              reserveToggleSpace={groupHasSubtasks}
+            />
+          )}
           {/* Only the top-level rows are sortable; the nested repeats share
               their task id with one of them. */}
           <SortableContext
@@ -158,17 +184,26 @@ const ListColumnSection = memo(function ListColumnSection({
                     onToggleExpanded={onToggleTaskExpanded}
                     reserveToggleSpace={groupHasSubtasks}
                     isTaskDragging={draggingTaskId === row.task.id}
+                    tableColumns={tableColumns}
                   />
                 </motion.div>
               ))}
             </AnimatePresence>
           </SortableContext>
 
-          {column.tasks.length === 0 && (
+          {column.tasks.length === 0 && !isAdding && (
             <div className="py-6 px-4 text-center text-xs text-muted-foreground">
               {t("tasks:listView.noTasks")}
             </div>
           )}
+
+          <InlineTaskCreate
+            projectId={projectId}
+            status={column.id}
+            open={isAdding}
+            onOpenChange={setIsAdding}
+            variant="row"
+          />
         </div>
       )}
     </div>

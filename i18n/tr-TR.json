@@ -773,7 +773,8 @@
 			"priority": "Öncelik",
 			"projectBackgrounds": "Project backgrounds",
 			"projectBackgroundsDescription": "Projenin panosunun arkasına ayarladığı görseli göster.",
-			"advancedTitle": "Gelişmiş"
+			"advancedTitle": "Gelişmiş",
+			"table": "Table"
 		},
 		"managedProfile": {
 			"note": "Kuruluşunuz tarafından yönetiliyor.",
@@ -3361,7 +3362,8 @@
 			"list": "Liste",
 			"backlog": "Backlog",
 			"gantt": "Gantt",
-			"heading": "Görünüm"
+			"heading": "Görünüm",
+			"table": "Table"
 		},
 		"common": {
 			"selectTask": "Talep seç",
@@ -3950,6 +3952,32 @@
 			"durationSeconds": "{{seconds, number}} sn",
 			"durationMinutes": "{{minutes, number}} dk",
 			"durationHoursMinutes": "{{hours, number}} sa {{minutes, number}} dk"
+		},
+		"inlineCreate": {
+			"createError": "Couldn't create the task.",
+			"newTask": "New task",
+			"openFullForm": "Open in full form (Shift+Enter)",
+			"placeholder": "Type a title and press Enter",
+			"requiredFields": "This project has required fields. Fill them in to create the task."
+		},
+		"inlineRename": {
+			"action": "Rename",
+			"error": "Couldn't rename the task.",
+			"label": "Task title"
+		},
+		"table": {
+			"columns": {
+				"assignee": "Assignee",
+				"created": "Created",
+				"dueDate": "Due date",
+				"labels": "Labels",
+				"priority": "Priority",
+				"startDate": "Start date",
+				"status": "Status",
+				"title": "Title"
+			},
+			"empty": "Empty",
+			"resizeColumn": "Resize the {{column}} column"
 		}
 	},
 	"invitations": {

@@ -1,7 +1,6 @@
 import { Archive, Plus, ArchiveIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import CreateTaskModal from "@/components/shared/modals/create-task-modal";
 import { useBulkArchiveTasks } from "@/hooks/mutations/task/use-bulk-archive-tasks";
 import { useWorkspacePermission } from "@/hooks/use-workspace-permission";
 import { getColumnIcon } from "@/lib/column";
@@ -10,17 +9,17 @@ import type { ProjectWithTasks } from "@/types/project";
 import { ArchiveTasksModal } from "../../shared/modals/archive-tasks-modal";
 
 type ColumnHeaderProps = {
-  projectId: string;
   archiveTasks: ProjectWithTasks["columns"][number]["tasks"];
   column: ProjectWithTasks["columns"][number];
   disableCollectionActions?: boolean;
+  onAddTask: () => void;
 };
 
 export function ColumnHeader({
-  projectId,
   column,
   archiveTasks,
   disableCollectionActions = false,
+  onAddTask,
 }: ColumnHeaderProps) {
   const { t } = useTranslation();
   const { mutateAsync: bulkArchive, isPending: isArchiving } =
@@ -30,7 +29,6 @@ export function ColumnHeader({
   const canCreate = canCreateTasks();
 
   const [isArchiveModalOpen, setIsArchiveModalOpen] = useState(false);
-  const [isTaskModalOpen, setIsTaskModalOpen] = useState(false);
 
   const handleConfirmArchive = async () => {
     if (
@@ -83,21 +81,15 @@ export function ColumnHeader({
         {canCreate && (
           <button
             type="button"
-            onClick={() => setIsTaskModalOpen(true)}
+            onClick={onAddTask}
             className="flex size-6 cursor-pointer items-center justify-center rounded-md text-chip-icon transition-colors hover:bg-chip-hover hover:text-board-title"
             title={t("tasks:kanban.addTask")}
+            aria-label={t("tasks:kanban.addTask")}
           >
             <Plus className="size-3.5" />
           </button>
         )}
       </div>
-
-      <CreateTaskModal
-        open={isTaskModalOpen}
-        onClose={() => setIsTaskModalOpen(false)}
-        projectId={projectId}
-        status={column.id}
-      />
 
       <ArchiveTasksModal
         open={isArchiveModalOpen}

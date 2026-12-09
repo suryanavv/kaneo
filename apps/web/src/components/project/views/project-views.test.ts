@@ -1,13 +1,18 @@
 import { expect, it } from "vite-plus/test";
 import {
+  parseBoardLayout,
   resolveProjectView,
   routeForView,
   tasksViewFor,
 } from "./project-views";
 import { viewLocation } from "./view-location";
 
-it("serves board and list from the board route", () => {
+it("serves board, list and table from the board route", () => {
   expect(routeForView("list")).toBe("board");
+  expect(routeForView("table")).toBe("board");
+  expect(resolveProjectView("board", "table")).toBe("table");
+  expect(parseBoardLayout("table")).toBe("table");
+  expect(parseBoardLayout("spreadsheet")).toBeUndefined();
   expect(routeForView("calendar")).toBe("calendar");
   expect(resolveProjectView("board", "list")).toBe("list");
   expect(resolveProjectView("calendar", "list")).toBe("calendar");

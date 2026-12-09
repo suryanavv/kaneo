@@ -60,7 +60,12 @@ vi.mock("@/hooks/queries/task-relation/use-get-project-task-relations", () => ({
 }));
 vi.mock("./task-row", () => ({ default: () => null }));
 vi.mock("../bulk-selection/bulk-toolbar", () => ({ default: () => null }));
-vi.mock("../shared/modals/create-task-modal", () => ({ default: () => null }));
+vi.mock("../shared/inline-task-create/inline-task-create", () => ({
+  InlineTaskCreate: () => null,
+}));
+vi.mock("@/hooks/use-workspace-permission", () => ({
+  useWorkspacePermission: () => ({ canCreateTasks: () => true }),
+}));
 vi.mock("../shared/modals/archive-tasks-modal", () => ({
   ArchiveTasksModal: (props: typeof m.archive) => {
     m.archive = props;

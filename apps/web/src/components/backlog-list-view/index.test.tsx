@@ -61,9 +61,12 @@ vi.mock("@tanstack/react-router", () => ({
 vi.mock("@/hooks/mutations/task/use-reorder-tasks", () => ({
   useReorderTasks: () => ({ mutate: vi.fn(), isPending: false }),
 }));
-vi.mock("../shared/modals/create-task-modal", () => ({
-  default: ({ open, status }: { open: boolean; status: string }) =>
+vi.mock("@/components/shared/inline-task-create/inline-task-create", () => ({
+  InlineTaskCreate: ({ open, status }: { open: boolean; status: string }) =>
     open ? <div role="dialog">{status}</div> : null,
+}));
+vi.mock("@/hooks/use-workspace-permission", () => ({
+  useWorkspacePermission: () => ({ canCreateTasks: () => true }),
 }));
 vi.mock("../bulk-selection/backlog-bulk-toolbar", () => ({
   default: () => null,

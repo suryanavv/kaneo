@@ -1,6 +1,7 @@
 import { useDroppable } from "@dnd-kit/core";
 import { cva } from "class-variance-authority";
 import { memo, useState } from "react";
+import { InlineTaskCreate } from "@/components/shared/inline-task-create/inline-task-create";
 import { useBackgroundStore } from "@/store/background";
 import type { ProjectWithTasks } from "@/types/project";
 import ColumnDropzone from "./column-dropzone";
@@ -82,6 +83,7 @@ function Column({
   const [scrollElement, setScrollElement] = useState<HTMLDivElement | null>(
     null,
   );
+  const [isAdding, setIsAdding] = useState(false);
 
   return (
     <div
@@ -93,10 +95,10 @@ function Column({
     >
       <div className="shrink-0 pt-1 pr-2 pl-3">
         <ColumnHeader
-          projectId={projectId}
           column={column}
           archiveTasks={archiveTasks}
           disableCollectionActions={disableCollectionActions}
+          onAddTask={() => setIsAdding(true)}
         />
       </div>
       <div
@@ -111,6 +113,15 @@ function Column({
           disableSorting={disableSorting}
           animateEntries={animateEntries}
         />
+        <div className="pt-1.5">
+          <InlineTaskCreate
+            projectId={projectId}
+            status={column.id}
+            open={isAdding}
+            onOpenChange={setIsAdding}
+            variant="card"
+          />
+        </div>
       </div>
       {sortHint && <ColumnSortHint label={sortHint} />}
     </div>

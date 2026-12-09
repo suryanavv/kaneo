@@ -10,7 +10,12 @@ export function isWeekStartDay(value: number): value is WeekStartDay {
   return WEEK_START_DAYS.some((day) => day === value);
 }
 
-export type TaskLayout = "board" | "list" | "calendar" | PluginLayoutId;
+export type TaskLayout =
+  | "board"
+  | "list"
+  | "table"
+  | "calendar"
+  | PluginLayoutId;
 
 export type PriorityIconStyle = "marks" | "classic";
 
@@ -21,8 +26,8 @@ type UserPreferencesStore = {
     coordinates?: { x: number; y: number },
   ) => void;
 
-  viewMode: "board" | "list";
-  setViewMode: (mode: "board" | "list") => void;
+  viewMode: "board" | "list" | "table";
+  setViewMode: (mode: "board" | "list" | "table") => void;
 
   taskLayout: TaskLayout;
   setTaskLayout: (layout: TaskLayout) => void;

@@ -184,7 +184,7 @@ function RouteComponent() {
       <PageTitle
         title={
           project
-            ? `${project.name} / ${viewMode === "board" ? t("tasks:view.board") : t("tasks:view.list")}`
+            ? `${project.name} / ${t(`tasks:view.${viewMode}`)}`
             : undefined
         }
       />
@@ -247,6 +247,7 @@ function RouteComponent() {
                   boardError ||
                   sort.field !== "position"
                 }
+                variant={viewMode === "table" ? "table" : "list"}
               />
             )
           ) : boardError ? (

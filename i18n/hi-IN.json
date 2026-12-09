@@ -773,7 +773,8 @@
 			"priority": "प्राथमिकता",
 			"projectBackgrounds": "Project backgrounds",
 			"projectBackgroundsDescription": "प्रोजेक्ट द्वारा अपने बोर्ड के पीछे सेट की गई छवि दिखाएँ।",
-			"advancedTitle": "उन्नत"
+			"advancedTitle": "उन्नत",
+			"table": "Table"
 		},
 		"managedProfile": {
 			"note": "आपके संगठन द्वारा प्रबंधित।",
@@ -3361,7 +3362,8 @@
 			"list": "सूची",
 			"backlog": "बैकलॉग",
 			"gantt": "गैंट",
-			"heading": "व्यू"
+			"heading": "व्यू",
+			"table": "Table"
 		},
 		"common": {
 			"selectTask": "कार्य चुनें",
@@ -3950,6 +3952,32 @@
 			"durationSeconds": "{{seconds, number}} से",
 			"durationMinutes": "{{minutes, number}} मि",
 			"durationHoursMinutes": "{{hours, number}} घं {{minutes, number}} मि"
+		},
+		"inlineCreate": {
+			"createError": "Couldn't create the task.",
+			"newTask": "New task",
+			"openFullForm": "Open in full form (Shift+Enter)",
+			"placeholder": "Type a title and press Enter",
+			"requiredFields": "This project has required fields. Fill them in to create the task."
+		},
+		"inlineRename": {
+			"action": "Rename",
+			"error": "Couldn't rename the task.",
+			"label": "Task title"
+		},
+		"table": {
+			"columns": {
+				"assignee": "Assignee",
+				"created": "Created",
+				"dueDate": "Due date",
+				"labels": "Labels",
+				"priority": "Priority",
+				"startDate": "Start date",
+				"status": "Status",
+				"title": "Title"
+			},
+			"empty": "Empty",
+			"resizeColumn": "Resize the {{column}} column"
 		}
 	},
 	"invitations": {

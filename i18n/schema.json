@@ -4804,6 +4804,9 @@
 						},
 						"advancedTitle": {
 							"type": "string"
+						},
+						"table": {
+							"type": "string"
 						}
 					},
 					"required": [
@@ -4843,7 +4846,8 @@
 						"priority",
 						"projectBackgrounds",
 						"projectBackgroundsDescription",
-						"advancedTitle"
+						"advancedTitle",
+						"table"
 					]
 				},
 				"managedProfile": {
@@ -13727,9 +13731,12 @@
 						},
 						"heading": {
 							"type": "string"
+						},
+						"table": {
+							"type": "string"
 						}
 					},
-					"required": ["board", "list", "backlog", "gantt", "heading"]
+					"required": ["board", "list", "backlog", "gantt", "heading", "table"]
 				},
 				"common": {
 					"type": "object",
@@ -16451,6 +16458,103 @@
 						"durationMinutes",
 						"durationHoursMinutes"
 					]
+				},
+				"inlineCreate": {
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"newTask": {
+							"type": "string"
+						},
+						"placeholder": {
+							"type": "string"
+						},
+						"openFullForm": {
+							"type": "string"
+						},
+						"requiredFields": {
+							"type": "string"
+						},
+						"createError": {
+							"type": "string"
+						}
+					},
+					"required": [
+						"newTask",
+						"placeholder",
+						"openFullForm",
+						"requiredFields",
+						"createError"
+					]
+				},
+				"inlineRename": {
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"action": {
+							"type": "string"
+						},
+						"label": {
+							"type": "string"
+						},
+						"error": {
+							"type": "string"
+						}
+					},
+					"required": ["action", "label", "error"]
+				},
+				"table": {
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"empty": {
+							"type": "string"
+						},
+						"resizeColumn": {
+							"type": "string"
+						},
+						"columns": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"title": {
+									"type": "string"
+								},
+								"status": {
+									"type": "string"
+								},
+								"priority": {
+									"type": "string"
+								},
+								"assignee": {
+									"type": "string"
+								},
+								"labels": {
+									"type": "string"
+								},
+								"startDate": {
+									"type": "string"
+								},
+								"dueDate": {
+									"type": "string"
+								},
+								"created": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"title",
+								"status",
+								"priority",
+								"assignee",
+								"labels",
+								"startDate",
+								"dueDate",
+								"created"
+							]
+						}
+					},
+					"required": ["empty", "resizeColumn", "columns"]
 				}
 			},
 			"required": [
@@ -16502,7 +16606,10 @@
 				"due",
 				"datePicker",
 				"dateFilter",
-				"timeTracking"
+				"timeTracking",
+				"inlineCreate",
+				"inlineRename",
+				"table"
 			]
 		},
 		"invitations": {
