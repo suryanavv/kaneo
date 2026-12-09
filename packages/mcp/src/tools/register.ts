@@ -688,7 +688,7 @@ export function registerTools(
     {
       ...readOnly,
       description:
-        "Search across tasks, projects, workspaces, comments, and activities.",
+        "Search across tasks, projects, workspaces, comments, activities, and project pages.",
       inputSchema: z.object({
         q: nonEmptyString.describe("Search query"),
         type: z
@@ -699,6 +699,7 @@ export function registerTools(
             "workspaces",
             "comments",
             "activities",
+            "pages",
           ])
           .optional()
           .describe("Restrict results to one kind. Defaults to all."),
@@ -735,6 +736,93 @@ export function registerTools(
       run(() =>
         client.json(`/api/column/${encodeURIComponent(args.projectId)}`),
       ),
+  );
+
+  registerTool(
+    "list_project_pages",
+    {
+      ...readOnly,
+      description:
+        "List a project's pages (markdown documents) without their content: id, parentId, title, icon, position, visibility, lockedAt, version. Build the tree from parentId.",
+      inputSchema: z.object({ projectId: nonEmptyString }),
+    },
+    async (args) =>
+      run(() =>
+        client.json(
+          `/api/project-page/project/${encodeURIComponent(args.projectId)}`,
+        ),
+      ),
+  );
+
+  registerTool(
+    "get_project_page",
+    {
+      ...readOnly,
+      description:
+        "Get a project page with its markdown content and current version.",
+      inputSchema: z.object({ pageId: nonEmptyString }),
+    },
+    async (args) =>
+      run(() =>
+        client.json(`/api/project-page/${encodeURIComponent(args.pageId)}`),
+      ),
+  );
+
+  registerTool(
+    "create_project_page",
+    {
+      description:
+        "Create a markdown page in a project, optionally nested under parentId. Sub-pages share their parent's visibility.",
+      inputSchema: z.object({
+        projectId: nonEmptyString,
+        title: z.string().max(500),
+        content: z.string().optional().describe("Markdown body"),
+        icon: z.string().max(32).optional().describe("An emoji"),
+        parentId: optionalNonEmptyString,
+        visibility: z
+          .enum(["project", "private"])
+          .optional()
+          .describe(
+            "Top-level pages only: private pages are visible only to you.",
+          ),
+      }),
+    },
+    async (args) => {
+      const { projectId, ...body } = args;
+      return run(() =>
+        client.json(
+          `/api/project-page/project/${encodeURIComponent(projectId)}`,
+          { method: "POST", body: JSON.stringify(body) },
+        ),
+      );
+    },
+  );
+
+  registerTool(
+    "update_project_page",
+    {
+      description:
+        "Update a project page's title, icon or markdown content. Pass the version from get_project_page so edits made since are not overwritten; without it the latest version is used.",
+      inputSchema: z.object({
+        pageId: nonEmptyString,
+        title: z.string().max(500).optional(),
+        content: z.string().optional().describe("Full markdown body"),
+        icon: z.string().max(32).nullable().optional(),
+        version: z.number().int().optional(),
+      }),
+    },
+    async (args) => {
+      const { pageId, version, ...patch } = args;
+      const path = `/api/project-page/${encodeURIComponent(pageId)}`;
+      return run(async () => {
+        const current =
+          version ?? ((await client.json(path)) as { version: number }).version;
+        return client.json(path, {
+          method: "PUT",
+          body: JSON.stringify({ ...patch, version: current }),
+        });
+      });
+    },
   );
 
   registerTool(

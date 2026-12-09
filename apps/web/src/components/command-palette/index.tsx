@@ -34,6 +34,7 @@ import { hasInstanceAdminRole } from "@/lib/instance-admin";
 import { usePlugins } from "@/lib/plugins/runtime/plugins-context";
 import { selectContributions } from "@/lib/plugins/runtime/select-contributions";
 import { usePluginLabel } from "@/lib/plugins/runtime/use-plugin-label";
+import { PAGES_ROUTE } from "@/components/project/pages/page-routes";
 import { toast } from "@/lib/toast";
 import { useUserPreferencesStore } from "@/store/user-preferences";
 import CreateProjectModal from "../shared/modals/create-project-modal";
@@ -141,6 +142,23 @@ function CommandPalette() {
               });
             },
           },
+          ...(projectIdFromRoute && workspace?.id
+            ? [
+                {
+                  value: "project-pages",
+                  label: t("navigation:commandPalette.projectPages"),
+                  shortcutId: "goToPages" as const,
+                  onRun: () =>
+                    navigate({
+                      to: PAGES_ROUTE,
+                      params: {
+                        workspaceId: workspace.id,
+                        projectId: projectIdFromRoute,
+                      },
+                    }),
+                },
+              ]
+            : []),
           {
             value: "search",
             label: t("navigation:commandPalette.search"),
@@ -220,6 +238,7 @@ function CommandPalette() {
       canCreateWorkspace,
       openShortcutsPanel,
       pluginGroups,
+      projectIdFromRoute,
     ],
   );
 

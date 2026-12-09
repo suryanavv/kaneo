@@ -42,6 +42,11 @@ export function isImageContentType(contentType: string) {
 
 type UploadSurface = "description" | "comment";
 
+// Task assets live under the task; project page assets under the page.
+type UploadOwner =
+  | { taskId: string; surface: UploadSurface }
+  | { pageId: string; surface: "page" };
+
 type StorageConfig = {
   endpoint: string;
   region: string;
@@ -55,11 +60,12 @@ type StorageConfig = {
   presignTtlSeconds: number;
 };
 
-type TaskImageUploadContext = {
+type UploadKeyContext = {
   workspaceId: string;
   projectId: string;
-  taskId: string;
-  surface: UploadSurface;
+} & UploadOwner;
+
+type TaskImageUploadContext = UploadKeyContext & {
   filename: string;
   contentType: string;
 };
@@ -257,20 +263,22 @@ export function getFileExtension(filename: string) {
   return sanitizePathSegment(extension).slice(0, 12);
 }
 
-export function buildObjectKeyPrefix(
-  context: Omit<TaskImageUploadContext, "filename" | "contentType">,
-) {
-  const surfaceFolder =
-    context.surface === "comment" ? "comments" : "descriptions";
+export function buildObjectKeyPrefix(context: UploadKeyContext) {
+  const owner =
+    context.surface === "page"
+      ? ["page", sanitizePathSegment(context.pageId), "images"]
+      : [
+          "task",
+          sanitizePathSegment(context.taskId),
+          context.surface === "comment" ? "comments" : "descriptions",
+        ];
 
   return [
     "workspace",
     sanitizePathSegment(context.workspaceId),
     "project",
     sanitizePathSegment(context.projectId),
-    "task",
-    sanitizePathSegment(context.taskId),
-    surfaceFolder,
+    ...owner,
   ].join("/");
 }
 
@@ -519,7 +527,7 @@ export async function headStorageBucket(abortSignal: AbortSignal) {
 
 export function assertTaskImageKeyMatchesContext(
   key: string,
-  context: Omit<TaskImageUploadContext, "filename" | "contentType">,
+  context: UploadKeyContext,
 ) {
   const config = getStorageConfig();
   const objectPrefix = buildObjectKeyPrefix(context);

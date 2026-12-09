@@ -87,6 +87,8 @@ export function registerPublicAssetRoutes(
           workspaceId: schema.assetTable.workspaceId,
           projectId: schema.assetTable.projectId,
           isPublic: schema.projectTable.isPublic,
+          pageVisibility: schema.projectPageTable.visibility,
+          pageCreatedBy: schema.projectPageTable.createdBy,
           workspaceArchived: sql<boolean>`${schema.workspaceTable.archivedAt} is not null`,
         })
         .from(schema.assetTable)
@@ -97,6 +99,10 @@ export function registerPublicAssetRoutes(
         .innerJoin(
           schema.workspaceTable,
           eq(schema.projectTable.workspaceId, schema.workspaceTable.id),
+        )
+        .leftJoin(
+          schema.projectPageTable,
+          eq(schema.assetTable.pageId, schema.projectPageTable.id),
         )
         .where(eq(schema.assetTable.id, id))
         .limit(1);

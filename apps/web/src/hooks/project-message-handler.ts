@@ -119,6 +119,16 @@ export function createProjectMessageHandler({
     message: ProjectBroadcastMessage,
     isCurrent: () => boolean,
   ) {
+    if (message.type === "PAGES_UPDATED") {
+      void queryClient.invalidateQueries({
+        queryKey: ["project-pages", projectId],
+      });
+      if (message.pageId)
+        void queryClient.invalidateQueries({
+          queryKey: ["project-page", message.pageId],
+        });
+      return;
+    }
     if (message.type === "PROJECT_MEMBERS_UPDATED") {
       void queryClient.invalidateQueries({
         predicate: (query) =>

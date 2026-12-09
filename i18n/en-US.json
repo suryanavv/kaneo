@@ -2934,6 +2934,7 @@
 			"suggestions": "Suggestions",
 			"commands": "Commands",
 			"projects": "Projects",
+			"projectPages": "Project pages",
 			"search": "Search",
 			"members": "Members",
 			"createTask": "Create task",
@@ -2984,7 +2985,8 @@
 				"workspace": "Workspaces",
 				"comment": "Comments",
 				"activity": "Activities",
-				"fallback": "Results"
+				"fallback": "Results",
+				"page": "Pages"
 			}
 		},
 		"settingsLayout": {
@@ -3043,6 +3045,7 @@
 				"goToSettings": "Go to settings",
 				"goToTasks": "Go to tasks",
 				"goToBacklog": "Go to backlog",
+				"goToPages": "Go to pages",
 				"goToProject": "Go to project 1–9",
 				"openTask": "Open task",
 				"openProject": "Open project",
@@ -3950,6 +3953,83 @@
 			"durationSeconds": "{{seconds, number}}s",
 			"durationMinutes": "{{minutes, number}}m",
 			"durationHoursMinutes": "{{hours, number}}h {{minutes, number}}m"
+		},
+		"pages": {
+			"title": "Pages",
+			"pageTitle": "{{name}} pages",
+			"newPage": "New page",
+			"newPrivatePage": "New private page",
+			"untitled": "Untitled",
+			"titleLabel": "Page title",
+			"contentPlaceholder": "Write something, or type / for commands",
+			"readOnly": "View only",
+			"addSubpage": "Add sub-page",
+			"moveTo": "Move to…",
+			"lock": "Lock page",
+			"unlock": "Unlock",
+			"locked": "Locked",
+			"makePrivate": "Make private",
+			"makeShared": "Share with project",
+			"private": "Private",
+			"privateHint": "Only you can see this page and its sub-pages.",
+			"copyLink": "Copy link",
+			"linkCopied": "Link copied",
+			"delete": "Delete page",
+			"actions": "Actions for {{title}}",
+			"dragHandle": "Reorder {{title}}",
+			"expand": "Expand {{title}}",
+			"collapse": "Collapse {{title}}",
+			"empty": {
+				"tree": "No pages yet.",
+				"title": "Pages for this project",
+				"description": "Write specs, notes and docs next to your tasks. Pick a page on the left, or create one with +."
+			},
+			"notFound": {
+				"title": "Page not available",
+				"description": "It was deleted, or it's someone's private page."
+			},
+			"icon": {
+				"label": "Page icon",
+				"add": "Add icon",
+				"placeholder": "Type or paste an emoji",
+				"remove": "Remove",
+				"save": "Save"
+			},
+			"save": {
+				"saving": "Saving…",
+				"saved": "Saved",
+				"failed": "Couldn't save",
+				"retry": "Retry"
+			},
+			"conflict": {
+				"title": "This page changed elsewhere",
+				"description": "Someone saved a newer version while you were editing. Your changes aren't saved yet.",
+				"reload": "Load their version",
+				"keepMine": "Keep my version"
+			},
+			"lockedConflict": {
+				"title": "This page was locked",
+				"description": "Someone locked the page while you were editing. Your changes aren't saved yet.",
+				"unlockAndSave": "Unlock and save"
+			},
+			"moveDialog": {
+				"title": "Move “{{title}}”",
+				"description": "Choose where to put this page and its sub-pages.",
+				"topLevel": "Top level",
+				"empty": "There's nowhere else to move this page."
+			},
+			"deleteDialog": {
+				"title": "Delete “{{title}}”?",
+				"description": "This deletes the page and every page inside it. This can't be undone.",
+				"deleting": "Deleting…"
+			},
+			"errors": {
+				"load": "Couldn't load pages.",
+				"create": "Couldn't create the page.",
+				"move": "Couldn't move the page.",
+				"update": "Couldn't update the page.",
+				"delete": "Couldn't delete the page."
+			}
 		}
 	},
 	"invitations": {

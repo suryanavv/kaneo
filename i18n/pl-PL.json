@@ -601,7 +601,8 @@
 				"open": "Otwórz",
 				"close": "Zamknij"
 			},
-			"plugins": "Wtyczki"
+			"plugins": "Wtyczki",
+			"projectPages": "Project pages"
 		},
 		"sidebar": {
 			"projects": "Projekty",
@@ -635,7 +636,8 @@
 				"workspace": "Obszary robocze",
 				"comment": "Komentarze",
 				"activity": "Aktywności",
-				"fallback": "Wyniki"
+				"fallback": "Wyniki",
+				"page": "Pages"
 			}
 		},
 		"settingsLayout": {
@@ -770,7 +772,8 @@
 				"editorNumberedList": "Lista numerowana",
 				"editorCodeBlock": "Blok kodu",
 				"editorUndo": "Cofnij",
-				"editorRedo": "Ponów"
+				"editorRedo": "Ponów",
+				"goToPages": "Go to pages"
 			},
 			"title": "Skróty klawiszowe",
 			"searchPlaceholder": "Szukaj po akcji lub klawiszu",
@@ -4382,6 +4385,83 @@
 			"durationSeconds": "{{seconds, number}} s",
 			"durationMinutes": "{{minutes, number}} min",
 			"durationHoursMinutes": "{{hours, number}} godz. {{minutes, number}} min"
+		},
+		"pages": {
+			"actions": "Actions for {{title}}",
+			"addSubpage": "Add sub-page",
+			"collapse": "Collapse {{title}}",
+			"conflict": {
+				"description": "Someone saved a newer version while you were editing. Your changes aren't saved yet.",
+				"keepMine": "Keep my version",
+				"reload": "Load their version",
+				"title": "This page changed elsewhere"
+			},
+			"contentPlaceholder": "Write something, or type / for commands",
+			"copyLink": "Copy link",
+			"delete": "Delete page",
+			"deleteDialog": {
+				"deleting": "Deleting…",
+				"description": "This deletes the page and every page inside it. This can't be undone.",
+				"title": "Delete “{{title}}”?"
+			},
+			"dragHandle": "Reorder {{title}}",
+			"empty": {
+				"description": "Write specs, notes and docs next to your tasks. Pick a page on the left, or create one with +.",
+				"title": "Pages for this project",
+				"tree": "No pages yet."
+			},
+			"errors": {
+				"create": "Couldn't create the page.",
+				"delete": "Couldn't delete the page.",
+				"load": "Couldn't load pages.",
+				"move": "Couldn't move the page.",
+				"update": "Couldn't update the page."
+			},
+			"expand": "Expand {{title}}",
+			"icon": {
+				"add": "Add icon",
+				"label": "Page icon",
+				"placeholder": "Type or paste an emoji",
+				"remove": "Remove",
+				"save": "Save"
+			},
+			"linkCopied": "Link copied",
+			"lock": "Lock page",
+			"locked": "Locked",
+			"lockedConflict": {
+				"description": "Someone locked the page while you were editing. Your changes aren't saved yet.",
+				"title": "This page was locked",
+				"unlockAndSave": "Unlock and save"
+			},
+			"makePrivate": "Make private",
+			"makeShared": "Share with project",
+			"moveDialog": {
+				"description": "Choose where to put this page and its sub-pages.",
+				"empty": "There's nowhere else to move this page.",
+				"title": "Move “{{title}}”",
+				"topLevel": "Top level"
+			},
+			"moveTo": "Move to…",
+			"newPage": "New page",
+			"newPrivatePage": "New private page",
+			"notFound": {
+				"description": "It was deleted, or it's someone's private page.",
+				"title": "Page not available"
+			},
+			"pageTitle": "{{name}} pages",
+			"private": "Private",
+			"privateHint": "Only you can see this page and its sub-pages.",
+			"readOnly": "View only",
+			"save": {
+				"failed": "Couldn't save",
+				"retry": "Retry",
+				"saved": "Saved",
+				"saving": "Saving…"
+			},
+			"title": "Pages",
+			"titleLabel": "Page title",
+			"unlock": "Unlock",
+			"untitled": "Untitled"
 		}
 	},
 	"press": {
