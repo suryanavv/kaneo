@@ -46,11 +46,11 @@ export const savedViewSort = z
 
 export const savedViewLayout = z
   .string()
-  .regex(/^(board|list|backlog|calendar|plugin:[^:\s]+:[^\s]+)$/)
+  .regex(/^(board|list|table|backlog|calendar|plugin:[^:\s]+:[^\s]+)$/)
   .max(200)
   .openapi({
     description:
-      "`board`, `list`, `backlog`, `calendar`, or a plugin view as `plugin:{pluginId}:{viewId}`.",
+      "`board`, `list`, `table`, `backlog`, `calendar`, or a plugin view as `plugin:{pluginId}:{viewId}`.",
     example: "list",
   });
 

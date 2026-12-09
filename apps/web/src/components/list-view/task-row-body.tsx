@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { CardFieldList } from "@/components/custom-fields/card-field-list";
+import { EditableTaskTitle } from "@/components/shared/inline-title-editor/editable-task-title";
 import { useTaskCardFields } from "@/components/custom-fields/use-task-card-fields";
 import TaskPriorityPopover from "@/components/task/task-priority-popover";
 import { TaskPullRequests } from "@/components/task/task-pull-requests";
@@ -78,7 +79,11 @@ export function TaskRowBody({
       )}
 
       <div className="flex min-w-0 flex-1 items-center gap-2">
-        <span className="truncate text-foreground text-sm">{task.title}</span>
+        <EditableTaskTitle
+          task={task}
+          className="truncate text-foreground text-sm"
+          editorClassName="px-1 text-sm"
+        />
         <div className="flex shrink-0 items-center gap-0.5">
           <SubtasksChip
             task={task}

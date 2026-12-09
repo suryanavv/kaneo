@@ -651,7 +651,8 @@
 			"priority": "Prioriteit",
 			"projectBackgrounds": "Project backgrounds",
 			"projectBackgroundsDescription": "Toon de afbeelding die een project achter het bord instelt.",
-			"advancedTitle": "Geavanceerd"
+			"advancedTitle": "Geavanceerd",
+			"table": "Table"
 		},
 		"managedProfile": {
 			"note": "Beheerd door je organisatie.",
@@ -3364,7 +3365,8 @@
 			"list": "Lijst",
 			"backlog": "Backlog",
 			"gantt": "Gantt",
-			"heading": "Weergave"
+			"heading": "Weergave",
+			"table": "Table"
 		},
 		"common": {
 			"selectTask": "Selecteer taak",
@@ -4067,6 +4069,32 @@
 			"unshare": "Make personal",
 			"update": "Update “{{name}}”",
 			"updated": "View updated"
+		},
+		"inlineCreate": {
+			"createError": "Couldn't create the task.",
+			"newTask": "New task",
+			"openFullForm": "Open in full form (Shift+Enter)",
+			"placeholder": "Type a title and press Enter",
+			"requiredFields": "This project has required fields. Fill them in to create the task."
+		},
+		"inlineRename": {
+			"action": "Rename",
+			"error": "Couldn't rename the task.",
+			"label": "Task title"
+		},
+		"table": {
+			"columns": {
+				"assignee": "Assignee",
+				"created": "Created",
+				"dueDate": "Due date",
+				"labels": "Labels",
+				"priority": "Priority",
+				"startDate": "Start date",
+				"status": "Status",
+				"title": "Title"
+			},
+			"empty": "Empty",
+			"resizeColumn": "Resize the {{column}} column"
 		}
 	},
 	"invitations": {

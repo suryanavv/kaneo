@@ -31,7 +31,8 @@ export function useGoToProjectView({
 
   return useCallback(
     (view: ProjectView) => {
-      if (view === "board" || view === "list") setViewMode(view);
+      if (view === "board" || view === "list" || view === "table")
+        setViewMode(view);
       if (view !== "backlog") setTaskLayout(view);
       const route = routeForView(view);
       if (route === currentRoute) {

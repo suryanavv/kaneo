@@ -7,6 +7,7 @@ import {
   LinkIcon,
   Trash2,
   UserRound,
+  PencilLine,
 } from "lucide-react";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
@@ -38,6 +39,7 @@ import { getPriorityLabel } from "@/lib/i18n/domain";
 import { getPriorityIcon } from "@/lib/priority";
 import { getTaskPath } from "@/lib/task-link";
 import { toast } from "@/lib/toast";
+import { useTaskRenameStore } from "@/store/task-rename";
 import { useCachedProject } from "@/hooks/queries/task/use-cached-project";
 import type Task from "@/types/task";
 import { PriorityGlyph } from "@/components/task-chips/priority-glyph";
@@ -95,6 +97,7 @@ export default function TaskCardContextMenuContent({
   const canEdit = canUpdateTasks();
   const canDelete = canDeleteTasks();
   const canAssign = canAssignTasks();
+  const startRename = useTaskRenameStore((state) => state.startRename);
 
   const usersOptions = useMemo(() => {
     return projectMembers?.map((member) => ({
@@ -175,6 +178,17 @@ export default function TaskCardContextMenuContent({
       </ContextMenuItem>
 
       {(canEdit || canAssign) && <ContextMenuSeparator />}
+
+      {canEdit && (
+        <ContextMenuItem
+          className="[&>svg]:mx-0"
+          // Wait for the menu to hand focus back before the input takes it.
+          onClick={() => setTimeout(() => startRename(task.id), 0)}
+        >
+          <PencilLine className="size-3.5 text-muted-foreground" />
+          <span>{t("tasks:inlineRename.action")}</span>
+        </ContextMenuItem>
+      )}
 
       {canEdit && (
         <ContextMenuSub>

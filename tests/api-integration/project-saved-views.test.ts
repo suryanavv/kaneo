@@ -100,6 +100,12 @@ describe("project saved views", () => {
     expect(await api.list()).toEqual([]);
   });
 
+  it("accepts the table layout", async () => {
+    const { owner, as } = await setup();
+    const view = await as(owner).create(viewBody({ layout: "table" }));
+    expect(view.layout).toBe("table");
+  });
+
   it("rejects malformed views", async () => {
     const { owner, project, as } = await setup();
     const api = as(owner);

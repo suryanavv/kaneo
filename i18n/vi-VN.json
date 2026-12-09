@@ -765,7 +765,8 @@
 			"priority": "Mức ưu tiên",
 			"projectBackgrounds": "Project backgrounds",
 			"projectBackgroundsDescription": "Hiển thị hình ảnh mà dự án đặt làm nền bảng.",
-			"advancedTitle": "Nâng cao"
+			"advancedTitle": "Nâng cao",
+			"table": "Table"
 		},
 		"managedProfile": {
 			"note": "Được quản lý bởi tổ chức của bạn.",
@@ -3310,7 +3311,8 @@
 			"list": "Danh sách",
 			"backlog": "Backlog",
 			"gantt": "Gantt",
-			"heading": "Chế độ xem"
+			"heading": "Chế độ xem",
+			"table": "Table"
 		},
 		"common": {
 			"selectTask": "Chọn công việc",
@@ -3995,6 +3997,32 @@
 			"unshare": "Make personal",
 			"update": "Update “{{name}}”",
 			"updated": "View updated"
+		},
+		"inlineCreate": {
+			"createError": "Couldn't create the task.",
+			"newTask": "New task",
+			"openFullForm": "Open in full form (Shift+Enter)",
+			"placeholder": "Type a title and press Enter",
+			"requiredFields": "This project has required fields. Fill them in to create the task."
+		},
+		"inlineRename": {
+			"action": "Rename",
+			"error": "Couldn't rename the task.",
+			"label": "Task title"
+		},
+		"table": {
+			"columns": {
+				"assignee": "Assignee",
+				"created": "Created",
+				"dueDate": "Due date",
+				"labels": "Labels",
+				"priority": "Priority",
+				"startDate": "Start date",
+				"status": "Status",
+				"title": "Title"
+			},
+			"empty": "Empty",
+			"resizeColumn": "Resize the {{column}} column"
 		}
 	},
 	"invitations": {

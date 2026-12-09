@@ -13,7 +13,7 @@ import {
 } from "@dnd-kit/core";
 import { snapCenterToCursor } from "@dnd-kit/modifiers";
 import { Archive, Clock, Flag } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { priorityColorsTaskCard } from "@/constants/priority-colors";
@@ -28,7 +28,6 @@ import useBacklogBulkSelectionStore from "@/store/backlog-bulk-selection";
 import { useIsFetching, useQueryClient } from "@tanstack/react-query";
 import type { ProjectWithTasks } from "@/types/project";
 import BacklogBulkToolbar from "../bulk-selection/backlog-bulk-toolbar";
-import CreateTaskModal from "../shared/modals/create-task-modal";
 import BacklogSection from "./backlog-section";
 import { moveBacklogTask } from "./move-backlog-task";
 
@@ -55,8 +54,6 @@ function BacklogListView({
     project?.id,
     "backlog",
   );
-  const [isTaskModalOpen, setIsTaskModalOpen] = useState(false);
-  const [activeColumn, setActiveColumn] = useState<string | null>(null);
 
   useEffect(() => {
     if (project) {
@@ -184,11 +181,6 @@ function BacklogListView({
     onToggleAllGroups: () => toggleAllSections(["planned", "archived"]),
   });
 
-  const openPlannedTaskModal = useCallback(() => {
-    setIsTaskModalOpen(true);
-    setActiveColumn("planned");
-  }, []);
-
   if (!project) {
     return null;
   }
@@ -224,7 +216,7 @@ function BacklogListView({
             isExpanded={isExpanded("planned")}
             showDropIndicator={activeId !== null && overColumnId === "planned"}
             onToggle={toggleSection}
-            onAddTask={openPlannedTaskModal}
+            addToProjectId={project.id}
           />
 
           <BacklogSection
@@ -268,13 +260,6 @@ function BacklogListView({
           </div>
         )}
       </DragOverlay>
-
-      <CreateTaskModal
-        open={isTaskModalOpen}
-        projectId={project?.id}
-        onClose={() => setIsTaskModalOpen(false)}
-        status={activeColumn ?? "planned"}
-      />
 
       <BacklogBulkToolbar />
     </DndContext>

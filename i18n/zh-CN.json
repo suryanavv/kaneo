@@ -765,7 +765,8 @@
 			"priority": "优先级",
 			"projectBackgrounds": "项目背景",
 			"projectBackgroundsDescription": "显示项目为看板设置的背景图片。",
-			"advancedTitle": "高级"
+			"advancedTitle": "高级",
+			"table": "Table"
 		},
 		"managedProfile": {
 			"note": "由你的组织管理。",
@@ -3310,7 +3311,8 @@
 			"list": "列表",
 			"backlog": "待办",
 			"gantt": "甘特图",
-			"heading": "视图"
+			"heading": "视图",
+			"table": "Table"
 		},
 		"common": {
 			"selectTask": "选择任务",
@@ -3995,6 +3997,32 @@
 			"unshare": "Make personal",
 			"update": "Update “{{name}}”",
 			"updated": "View updated"
+		},
+		"inlineCreate": {
+			"createError": "Couldn't create the task.",
+			"newTask": "New task",
+			"openFullForm": "Open in full form (Shift+Enter)",
+			"placeholder": "Type a title and press Enter",
+			"requiredFields": "This project has required fields. Fill them in to create the task."
+		},
+		"inlineRename": {
+			"action": "Rename",
+			"error": "Couldn't rename the task.",
+			"label": "Task title"
+		},
+		"table": {
+			"columns": {
+				"assignee": "Assignee",
+				"created": "Created",
+				"dueDate": "Due date",
+				"labels": "Labels",
+				"priority": "Priority",
+				"startDate": "Start date",
+				"status": "Status",
+				"title": "Title"
+			},
+			"empty": "Empty",
+			"resizeColumn": "Resize the {{column}} column"
 		}
 	},
 	"invitations": {

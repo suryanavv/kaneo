@@ -7,6 +7,7 @@ import { isInsidePopup } from "@/components/bulk-selection/use-bulk-selection-ke
 import { prefetchTask } from "@/hooks/queries/task/prefetch-task";
 import { useShortcut } from "@/lib/shortcuts/use-shortcut";
 import { toast } from "@/lib/toast";
+import { useTaskRenameStore } from "@/store/task-rename";
 import { focusTaskElement } from "./focus-task-element";
 import { stepRowFocus } from "./step-row-focus";
 import {
@@ -172,6 +173,16 @@ export function useTaskViewShortcuts({
       if (route) navigate(route);
     },
     { enabled: enabled && Boolean(project) },
+  );
+
+  // Same scope as the task panel's own Shift+R, so an open panel takes it.
+  useShortcut(
+    "renameTask",
+    () => {
+      const taskId = focused();
+      if (taskId) useTaskRenameStore.getState().startRename(taskId);
+    },
+    active,
   );
 
   useShortcut(

@@ -25,9 +25,6 @@ vi.mock("@/hooks/use-workspace-permission", () => ({
     canCreateTasks: () => true,
   }),
 }));
-vi.mock("@/components/shared/modals/create-task-modal", () => ({
-  default: () => null,
-}));
 vi.mock("../../shared/modals/archive-tasks-modal", () => ({
   ArchiveTasksModal: (props: typeof m.archive) => {
     m.archive = props;
@@ -47,15 +44,19 @@ it("prevents archive confirmation while the board is partial and includes hidden
     tasks: [{ id: "a" }],
   } as unknown as ProjectWithTasks["columns"][number];
   const { rerender } = render(
-    <ColumnHeader projectId="p" column={column} archiveTasks={column.tasks} />,
+    <ColumnHeader
+      column={column}
+      archiveTasks={column.tasks}
+      onAddTask={() => {}}
+    />,
   );
   fireEvent.click(screen.getByTitle(/archiveAllTooltip/));
   rerender(
     <ColumnHeader
-      projectId="p"
       column={column}
       archiveTasks={column.tasks}
       disableCollectionActions
+      onAddTask={() => {}}
     />,
   );
   expect(screen.getByTitle(/archiveAllTooltip/).hasAttribute("disabled")).toBe(
@@ -72,9 +73,9 @@ it("prevents archive confirmation while the board is partial and includes hidden
   } as typeof column;
   rerender(
     <ColumnHeader
-      projectId="p"
       column={column}
       archiveTasks={complete.tasks}
+      onAddTask={() => {}}
     />,
   );
   expect(m.archive.taskCount).toBe(2);

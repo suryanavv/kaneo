@@ -17240,8 +17240,8 @@
                   "layout": {
                     "type": "string",
                     "maxLength": 200,
-                    "pattern": "^(board|list|backlog|calendar|plugin:[^:\\s]+:[^\\s]+)$",
-                    "description": "`board`, `list`, `backlog`, `calendar`, or a plugin view as `plugin:{pluginId}:{viewId}`.",
+                    "pattern": "^(board|list|table|backlog|calendar|plugin:[^:\\s]+:[^\\s]+)$",
+                    "description": "`board`, `list`, `table`, `backlog`, `calendar`, or a plugin view as `plugin:{pluginId}:{viewId}`.",
                     "example": "list"
                   },
                   "filters": {
@@ -17363,8 +17363,8 @@
                   "layout": {
                     "type": "string",
                     "maxLength": 200,
-                    "pattern": "^(board|list|backlog|calendar|plugin:[^:\\s]+:[^\\s]+)$",
-                    "description": "`board`, `list`, `backlog`, `calendar`, or a plugin view as `plugin:{pluginId}:{viewId}`.",
+                    "pattern": "^(board|list|table|backlog|calendar|plugin:[^:\\s]+:[^\\s]+)$",
+                    "description": "`board`, `list`, `table`, `backlog`, `calendar`, or a plugin view as `plugin:{pluginId}:{viewId}`.",
                     "example": "list"
                   },
                   "filters": {

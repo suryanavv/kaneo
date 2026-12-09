@@ -7,6 +7,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { ChevronRight, type Clock, Plus } from "lucide-react";
 import { memo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { InlineTaskCreate } from "@/components/shared/inline-task-create/inline-task-create";
+import { useWorkspacePermission } from "@/hooks/use-workspace-permission";
 import { cn } from "@/lib/cn";
 import { EASE_OUT } from "@/lib/motion";
 import type Task from "@/types/task";
@@ -20,7 +22,7 @@ const BacklogSection = memo(function BacklogSection({
   isExpanded,
   showDropIndicator,
   onToggle,
-  onAddTask,
+  addToProjectId,
 }: {
   sectionId: string;
   title: string;
@@ -29,10 +31,14 @@ const BacklogSection = memo(function BacklogSection({
   isExpanded: boolean;
   showDropIndicator: boolean;
   onToggle: (sectionId: string) => void;
-  onAddTask?: () => void;
+  /** Offers inline creation into this section, which must be a valid status. */
+  addToProjectId?: string;
 }) {
   const { t } = useTranslation();
   const [animateExpand, setAnimateExpand] = useState(false);
+  const [isAdding, setIsAdding] = useState(false);
+  const { canCreateTasks } = useWorkspacePermission();
+  const canAdd = Boolean(addToProjectId) && canCreateTasks();
   const { setNodeRef } = useDroppable({
     id: sectionId,
     data: {
@@ -80,10 +86,13 @@ const BacklogSection = memo(function BacklogSection({
         </button>
 
         <div className="flex items-center gap-1">
-          {onAddTask && (
+          {canAdd && (
             <button
               type="button"
-              onClick={onAddTask}
+              onClick={() => {
+                if (!isExpanded) onToggle(sectionId);
+                setIsAdding(true);
+              }}
               className="touch-hitbox relative p-1 hover:bg-accent rounded text-muted-foreground hover:text-foreground transition-colors"
               title={t("tasks:backlog.addTask")}
               aria-label={t("tasks:backlog.addTask")}
@@ -119,7 +128,7 @@ const BacklogSection = memo(function BacklogSection({
             </AnimatePresence>
           </SortableContext>
 
-          {tasks.length === 0 && (
+          {tasks.length === 0 && !isAdding && (
             <div className="py-6 px-4 text-center text-xs text-muted-foreground">
               {t("tasks:backlog.noTasksInSection", {
                 section: t(`tasks:backlog.sections.${sectionId}`, {
@@ -127,6 +136,16 @@ const BacklogSection = memo(function BacklogSection({
                 }).toLowerCase(),
               })}
             </div>
+          )}
+
+          {addToProjectId && (
+            <InlineTaskCreate
+              projectId={addToProjectId}
+              status={sectionId}
+              open={isAdding}
+              onOpenChange={setIsAdding}
+              variant="row"
+            />
           )}
         </div>
       )}

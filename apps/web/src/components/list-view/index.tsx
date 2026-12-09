@@ -38,7 +38,8 @@ import useBulkSelectionStore from "@/store/bulk-selection";
 import type { ProjectWithTasks } from "@/types/project";
 import BulkToolbar from "../bulk-selection/bulk-toolbar";
 import { ArchiveTasksModal } from "../shared/modals/archive-tasks-modal";
-import CreateTaskModal from "../shared/modals/create-task-modal";
+import { tableMinWidth } from "../table-view/table-columns";
+import { useTableColumns } from "../table-view/use-table-columns";
 import ListColumnSection from "./list-column-section";
 
 type ListViewProps = {
@@ -48,6 +49,8 @@ type ListViewProps = {
   completeProject?: ProjectWithTasks;
   disableDragDrop?: boolean;
   disableCollectionActions?: boolean;
+  /** "table" shows every property as an editable column. */
+  variant?: "list" | "table";
 };
 
 function ListView({
@@ -56,6 +59,7 @@ function ListView({
   completeProject = project,
   disableDragDrop = false,
   disableCollectionActions = false,
+  variant = "list",
 }: ListViewProps) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
@@ -73,8 +77,9 @@ function ListView({
     project.id,
     "list",
   );
-  const [isTaskModalOpen, setIsTaskModalOpen] = useState(false);
-  const [activeColumn, setActiveColumn] = useState<string | null>(null);
+  const isTable = variant === "table";
+  const { columns: tableColumns, setWidth: resizeTableColumn } =
+    useTableColumns(isTable ? project.id : "");
   const [isArchiveModalOpen, setIsArchiveModalOpen] = useState(false);
   const [columnToArchive, setColumnToArchive] = useState<string | null>(null);
   const archiveColumn = completeProject.columns.find(
@@ -299,11 +304,6 @@ function ListView({
       toggleAllSections(project.columns.map((column) => column.id)),
   });
 
-  const handleAddTask = useCallback((columnId: string) => {
-    setIsTaskModalOpen(true);
-    setActiveColumn(columnId);
-  }, []);
-
   const handleArchiveClick = useCallback(
     (column: ProjectWithTasks["columns"][number]) => {
       if (
@@ -383,11 +383,18 @@ function ListView({
             </Button>
           </div>
         )}
-        <div aria-busy={relationsLoading} className="divide-y divide-border/50">
+        <div
+          aria-busy={relationsLoading}
+          className="divide-y divide-border/50"
+          style={
+            isTable ? { minWidth: tableMinWidth(tableColumns) } : undefined
+          }
+        >
           {project.columns.map((column) => (
             <ListColumnSection
               key={column.id}
               column={column}
+              projectId={project.id}
               projectSlug={project.slug ?? ""}
               isExpanded={isExpanded(column.id)}
               showDropIndicator={
@@ -395,12 +402,13 @@ function ListView({
               }
               disableCollectionActions={disableCollectionActions}
               onToggle={toggleSection}
-              onAddTask={handleAddTask}
               onArchive={handleArchiveClick}
               rows={rowsByColumn.get(column.id) ?? []}
               onToggleTaskExpanded={toggleTaskExpanded}
               relationsLoading={relationsLoading}
               draggingTaskId={activeId === null ? null : String(activeId)}
+              tableColumns={isTable ? tableColumns : undefined}
+              onResizeTableColumn={resizeTableColumn}
             />
           ))}
         </div>
@@ -436,12 +444,6 @@ function ListView({
         )}
       </DragOverlay>
 
-      <CreateTaskModal
-        open={isTaskModalOpen}
-        projectId={project.id}
-        onClose={() => setIsTaskModalOpen(false)}
-        status={activeColumn ?? "done"}
-      />
       <ArchiveTasksModal
         open={isArchiveModalOpen}
         onClose={() => {

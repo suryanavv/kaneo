@@ -17,6 +17,8 @@ export function useTaskCardClick(task: Task) {
 
   function handleClick(e: React.MouseEvent<HTMLDivElement>) {
     if (!task || !workspace || !isOwnDomEvent(e)) return;
+    // The second click of a double-click renames instead of closing the peek.
+    if (e.detail > 1) return;
 
     if (e.shiftKey) {
       e.preventDefault();

@@ -14,7 +14,8 @@ export function useTasksView(
 ): ProjectView {
   const taskLayout = useUserPreferencesStore((state) => state.taskLayout);
   const viewMode = useUserPreferencesStore((state) => state.viewMode);
-  if (returnTo === "board" || returnTo === "list") return returnTo;
+  if (returnTo === "board" || returnTo === "list" || returnTo === "table")
+    return returnTo;
   return tasksViewFor(
     returnTo ?? taskLayout,
     viewMode,
