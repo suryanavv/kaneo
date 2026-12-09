@@ -41,7 +41,7 @@ const FILTER_KEYS: Array<keyof BoardFilters> = [
   "negated",
 ];
 
-function normalizeFilters(raw: unknown): BoardFilters {
+export function normalizeFilters(raw: unknown): BoardFilters {
   if (!raw || typeof raw !== "object") {
     return DEFAULT_FILTERS;
   }
@@ -78,6 +78,11 @@ function normalizeFilters(raw: unknown): BoardFilters {
   return normalized;
 }
 
+export const boardFiltersKey = (projectId: string) =>
+  `kaneo:board-filters:${projectId}`;
+export const includeSubtasksKey = (projectId: string) =>
+  `kaneo:include-subtasks:${projectId}`;
+
 export function useTaskFiltersWithLabelsSupport(
   project: ProjectWithTasks | null | undefined,
   projectId?: string,
@@ -88,7 +93,7 @@ export function useTaskFiltersWithLabelsSupport(
   const [includeSubtasksOverride, setIncludeSubtasks] = useStoredState<
     boolean | null
   >(
-    projectId ? `kaneo:include-subtasks:${projectId}` : null,
+    projectId ? includeSubtasksKey(projectId) : null,
     (raw) => (typeof raw === "boolean" ? raw : null),
     null,
   );
@@ -96,7 +101,7 @@ export function useTaskFiltersWithLabelsSupport(
     includeSubtasksOverride ?? project?.includeSubtasks ?? true;
   const weekStartsOn = useUserPreferencesStore((state) => state.weekStartsOn);
   const [filters, setFilters] = useStoredState(
-    projectId ? `kaneo:board-filters:${projectId}` : null,
+    projectId ? boardFiltersKey(projectId) : null,
     normalizeFilters,
     DEFAULT_FILTERS,
   );
@@ -293,6 +298,8 @@ export function useTaskFiltersWithLabelsSupport(
       isError: !!effectiveFilters.customFields && customFieldValues.isError,
     },
     filters: effectiveFilters,
+    /** The saved selection, including filters this view ignores. */
+    storedFilters: filters,
     setFilters,
     updateFilter,
     toggleFilter,

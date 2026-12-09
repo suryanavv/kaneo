@@ -1698,6 +1698,197 @@
           "updatedAt"
         ]
       },
+      "ProjectSavedView": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "projectId": {
+            "type": "string"
+          },
+          "createdBy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "shared": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "layout": {
+            "type": "string"
+          },
+          "filters": {
+            "$ref": "#/components/schemas/ProjectSavedViewFilters"
+          },
+          "sort": {
+            "$ref": "#/components/schemas/ProjectSavedViewSort"
+          },
+          "includeSubtasks": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "projectId",
+          "createdBy",
+          "shared",
+          "name",
+          "layout",
+          "filters",
+          "sort",
+          "includeSubtasks",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "ProjectSavedViewFilters": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "maxItems": 200
+          },
+          "priority": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "maxItems": 200
+          },
+          "assignee": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "maxItems": 200
+          },
+          "dueDate": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "maxItems": 200
+          },
+          "startDate": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "maxItems": 200
+          },
+          "labels": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "maxItems": 200
+          },
+          "customFields": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "maxItems": 200
+            }
+          },
+          "negated": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "maxItems": 200
+          }
+        },
+        "required": [
+          "status",
+          "priority",
+          "assignee",
+          "dueDate",
+          "labels",
+          "customFields"
+        ],
+        "description": "Task filters, in the same shape the web app uses. Each key holds the selected values, or `null` when that filter is off."
+      },
+      "ProjectSavedViewSort": {
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string",
+            "enum": [
+              "position",
+              "createdAt",
+              "priority",
+              "dueDate",
+              "title",
+              "number"
+            ]
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          }
+        },
+        "required": [
+          "field",
+          "direction"
+        ]
+      },
       "WorkspaceActivity": {
         "type": "object",
         "properties": {
@@ -15784,6 +15975,382 @@
           },
           "409": {
             "description": "The column still contains tasks",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/ApiKeyRateLimited"
+          }
+        }
+      }
+    },
+    "/project-saved-view/project/{projectId}": {
+      "get": {
+        "operationId": "listProjectSavedViews",
+        "tags": [
+          "Project saved views"
+        ],
+        "summary": "List saved views",
+        "description": "List the project's shared views and your personal views, ordered by name.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "projectId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Saved views",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ProjectSavedView"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No access to the project, or missing the required permission",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Project not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/ApiKeyRateLimited"
+          }
+        }
+      },
+      "post": {
+        "operationId": "createProjectSavedView",
+        "tags": [
+          "Project saved views"
+        ],
+        "summary": "Create saved view",
+        "description": "Save a named set of filters, sort and layout. Anyone who can read the project's tasks can save personal views; shared views need `project:update`.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "projectId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "shared": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Shared views are visible to everyone in the project and need `project:update` to create or change. Personal views are visible only to you."
+                  },
+                  "layout": {
+                    "type": "string",
+                    "maxLength": 200,
+                    "pattern": "^(board|list|backlog|calendar|plugin:[^:\\s]+:[^\\s]+)$",
+                    "description": "`board`, `list`, `backlog`, `calendar`, or a plugin view as `plugin:{pluginId}:{viewId}`.",
+                    "example": "list"
+                  },
+                  "filters": {
+                    "$ref": "#/components/schemas/ProjectSavedViewFilters"
+                  },
+                  "sort": {
+                    "$ref": "#/components/schemas/ProjectSavedViewSort"
+                  },
+                  "includeSubtasks": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ],
+                    "default": null,
+                    "description": "Show sub-tasks. `null` follows the project's default."
+                  }
+                },
+                "required": [
+                  "name",
+                  "layout",
+                  "filters",
+                  "sort"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The saved view",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectSavedView"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid body, or too many views",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No access to the project, or missing the required permission",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Project not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/ApiKeyRateLimited"
+          }
+        }
+      }
+    },
+    "/project-saved-view/{id}": {
+      "put": {
+        "operationId": "updateProjectSavedView",
+        "tags": [
+          "Project saved views"
+        ],
+        "summary": "Update saved view",
+        "description": "Rename a view, replace its filters, sort or layout, or share it. Personal views can only be changed by their creator; shared views need `project:update`.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "shared": {
+                    "type": "boolean",
+                    "description": "Share or unshare the view. Only its creator can do this, and it needs `project:update`."
+                  },
+                  "layout": {
+                    "type": "string",
+                    "maxLength": 200,
+                    "pattern": "^(board|list|backlog|calendar|plugin:[^:\\s]+:[^\\s]+)$",
+                    "description": "`board`, `list`, `backlog`, `calendar`, or a plugin view as `plugin:{pluginId}:{viewId}`.",
+                    "example": "list"
+                  },
+                  "filters": {
+                    "$ref": "#/components/schemas/ProjectSavedViewFilters"
+                  },
+                  "sort": {
+                    "$ref": "#/components/schemas/ProjectSavedViewSort"
+                  },
+                  "includeSubtasks": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The updated view",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectSavedView"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No access to the project, or missing the required permission",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Saved view not found, or it is someone else's personal view",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/ApiKeyRateLimited"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteProjectSavedView",
+        "tags": [
+          "Project saved views"
+        ],
+        "summary": "Delete saved view",
+        "description": "Delete a view. Personal views can only be deleted by their creator; shared views need `project:update`.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The deleted view's id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No access to the project, or missing the required permission",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Saved view not found, or it is someone else's personal view",
             "content": {
               "application/json": {
                 "schema": {

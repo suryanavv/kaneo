@@ -3950,6 +3950,43 @@
 			"durationSeconds": "{{seconds, number}}s",
 			"durationMinutes": "{{minutes, number}}m",
 			"durationHoursMinutes": "{{hours, number}}h {{minutes, number}}m"
+		},
+		"savedViews": {
+			"title": "Views",
+			"shared": "Shared",
+			"personal": "Personal",
+			"empty": "No saved views yet.",
+			"saveNew": "Save current view…",
+			"update": "Update “{{name}}”",
+			"rename": "Rename…",
+			"share": "Share with project",
+			"unshare": "Make personal",
+			"delete": "Delete view…",
+			"deselect": "Stop using this view",
+			"modified": "Changed since it was saved",
+			"saved": "View saved",
+			"updated": "View updated",
+			"dialog": {
+				"createTitle": "Save view",
+				"renameTitle": "Rename view",
+				"nameLabel": "Name",
+				"namePlaceholder": "For example, My open bugs",
+				"shareLabel": "Share with everyone in this project",
+				"save": "Save",
+				"saving": "Saving…"
+			},
+			"deleteDialog": {
+				"title": "Delete “{{name}}”?",
+				"description": "Deleting a view doesn't change any tasks.",
+				"sharedDescription": "This removes the view for everyone in the project. It doesn't change any tasks.",
+				"confirm": "Delete view",
+				"deleting": "Deleting…"
+			},
+			"errors": {
+				"load": "Couldn't load saved views.",
+				"save": "Couldn't save the view.",
+				"delete": "Couldn't delete the view."
+			}
 		}
 	},
 	"invitations": {

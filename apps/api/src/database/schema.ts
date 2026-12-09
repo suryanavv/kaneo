@@ -18,6 +18,10 @@ import type { AuditWebhookPayload } from "../admin/webhooks/audit-webhook-payloa
 import type { GitHubImportState } from "../github-integration/import-state";
 import type { ImportRunProject } from "../import/import-run-project";
 import type { TaskRecurrence } from "../task/recurrence/schema";
+import type {
+  SavedViewFilters,
+  SavedViewSort,
+} from "../project-saved-views/schema";
 import type { TangledOutcome } from "../plugins/tangled/outcome-types";
 
 // Timestamp columns without a time zone hold UTC (Drizzle reads and writes
@@ -888,6 +892,44 @@ export const activityTable = pgTable(
       table.externalSource,
       table.externalUrl,
     ),
+  ],
+);
+
+export const projectSavedViewTable = pgTable(
+  "project_saved_view",
+  {
+    id: text("id")
+      .$defaultFn(() => createId())
+      .primaryKey(),
+    projectId: text("project_id")
+      .notNull()
+      .references(() => projectTable.id, {
+        onDelete: "cascade",
+        onUpdate: "cascade",
+      }),
+    // Shared views outlive their creator; personal views are only listed for
+    // their creator, so a deleted user's personal views are never shown.
+    createdBy: text("created_by").references(() => userTable.id, {
+      onDelete: "set null",
+      onUpdate: "cascade",
+    }),
+    shared: boolean("shared").notNull().default(false),
+    name: text("name").notNull(),
+    layout: text("layout").notNull(),
+    filters: jsonb("filters").$type<SavedViewFilters>().notNull(),
+    sort: jsonb("sort").$type<SavedViewSort>().notNull(),
+    includeSubtasks: boolean("include_subtasks"),
+    createdAt: timestamp("created_at", { mode: "date" })
+      .default(utcNow)
+      .notNull(),
+    updatedAt: timestamp("updated_at", { mode: "date" })
+      .default(utcNow)
+      .$onUpdate(() => new Date())
+      .notNull(),
+  },
+  (table) => [
+    index("project_saved_view_project_idx").on(table.projectId, table.shared),
+    index("project_saved_view_createdBy_idx").on(table.createdBy),
   ],
 );
 

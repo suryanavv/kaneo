@@ -1,0 +1,34 @@
+---
+title: "Saved views"
+description: "Save a project's filters, sort and layout under a name, for yourself or your team."
+---
+
+A saved view remembers how you look at a project's tasks: the layout (Board, List, Backlog, Calendar or a plugin view), the filters, the sort order and whether sub-tasks are shown. Use the **Views** menu at the start of the project toolbar to save and switch between them.
+
+## Save a view
+
+Set up the filters, sort and layout you want, then open **Views** and choose **Save current view…**. Give it a name, such as "My open bugs".
+
+Choosing a view applies all of its settings at once and switches to its layout. A dot next to the view's name means you've changed something since it was saved. Choose **Update** to save your changes into the view, or pick the view again to go back to it.
+
+Card display options, such as showing assignees or due dates on cards, are your own preference across every project, so views don't change them.
+
+## Personal and shared views
+
+| | Personal views | Shared views |
+|---|---|---|
+| Who sees them | Only you | Everyone who can see the project's tasks |
+| Who can create them | Anyone who can see the project's tasks, including viewers | People who can manage the project (`project:update`) |
+| Who can change or delete them | Only you | People who can manage the project |
+
+To share a personal view, open it and choose **Share with project**, or tick **Share with everyone in this project** when saving it. Only the person who created a view can share it or make it personal again.
+
+If someone's account is removed, the views they shared stay available to the project.
+
+## Moving a project
+
+When a project moves to another workspace, its saved views keep their layout, sort and most filters. Assignee and label filters are cleared, because those people and labels belong to the old workspace. Personal views of people who aren't in the new workspace are removed.
+
+## API
+
+Saved views are available through the `project-saved-view` API routes. API keys need `task:read` to create personal views and `project:update` to create or change shared ones.

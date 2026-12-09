@@ -34,7 +34,7 @@ function isSortDirection(value: unknown): value is SortDirection {
   return SORT_DIRECTIONS.includes(value as SortDirection);
 }
 
-function normalizeSort(value: unknown): SortConfig {
+export function normalizeSort(value: unknown): SortConfig {
   if (!value || typeof value !== "object") {
     return DEFAULT_SORT;
   }
@@ -48,12 +48,17 @@ function normalizeSort(value: unknown): SortConfig {
   return { field: candidate.field, direction: candidate.direction };
 }
 
+export type SortScope = "board" | "backlog";
+
+export const boardSortKey = (projectId: string, scope: SortScope) =>
+  `kaneo:${scope}-sort:${projectId}`;
+
 export function useBoardSort(
   projectId: string | undefined,
-  scope: "board" | "backlog" = "board",
+  scope: SortScope = "board",
 ) {
   const [sort, setSort] = useStoredState(
-    projectId ? `kaneo:${scope}-sort:${projectId}` : null,
+    projectId ? boardSortKey(projectId, scope) : null,
     normalizeSort,
     DEFAULT_SORT,
   );

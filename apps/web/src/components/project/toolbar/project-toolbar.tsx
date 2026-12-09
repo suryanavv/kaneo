@@ -13,12 +13,15 @@ type ProjectToolbarProps = {
   view: ProjectTaskView;
   display: ReactNode;
   actions?: ReactNode;
+  /** The saved-views menu, shown first. */
+  views?: ReactNode;
 };
 
 export function ProjectToolbar({
   view,
   display,
   actions,
+  views,
 }: ProjectToolbarProps) {
   const { t } = useTranslation();
   const includeSubtasksId = useId();
@@ -26,6 +29,7 @@ export function ProjectToolbar({
 
   return (
     <>
+      {views}
       {actions && (
         <>
           {actions}

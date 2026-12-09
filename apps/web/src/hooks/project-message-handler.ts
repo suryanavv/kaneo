@@ -1,4 +1,5 @@
 import { applyBoardReorder } from "@/components/kanban-board/apply-reorder";
+import { projectSavedViewsKey } from "@/hooks/queries/project-saved-view/project-saved-views-key";
 import {
   getBoardCacheVersion,
   markBoardCacheChanged,
@@ -119,6 +120,13 @@ export function createProjectMessageHandler({
     message: ProjectBroadcastMessage,
     isCurrent: () => boolean,
   ) {
+    if (message.type === "SAVED_VIEWS_UPDATED") {
+      void queryClient.invalidateQueries({
+        queryKey: projectSavedViewsKey(projectId),
+      });
+      return;
+    }
+
     if (message.type === "PROJECT_MEMBERS_UPDATED") {
       void queryClient.invalidateQueries({
         predicate: (query) =>

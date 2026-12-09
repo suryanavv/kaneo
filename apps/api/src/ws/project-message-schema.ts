@@ -17,6 +17,7 @@ export const projectMessageSchema = v.union([
       "PROJECT_MEMBERS_UPDATED",
       "PROJECT_MOVED",
       "PROJECT_UPDATED",
+      "SAVED_VIEWS_UPDATED",
       "TASK_CREATED",
       "TASK_DELETED",
       "TASK_LABEL_UPDATED",

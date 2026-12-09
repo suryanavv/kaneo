@@ -16451,6 +16451,153 @@
 						"durationMinutes",
 						"durationHoursMinutes"
 					]
+				},
+				"savedViews": {
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"title": {
+							"type": "string"
+						},
+						"shared": {
+							"type": "string"
+						},
+						"personal": {
+							"type": "string"
+						},
+						"empty": {
+							"type": "string"
+						},
+						"saveNew": {
+							"type": "string"
+						},
+						"update": {
+							"type": "string"
+						},
+						"rename": {
+							"type": "string"
+						},
+						"share": {
+							"type": "string"
+						},
+						"unshare": {
+							"type": "string"
+						},
+						"delete": {
+							"type": "string"
+						},
+						"deselect": {
+							"type": "string"
+						},
+						"modified": {
+							"type": "string"
+						},
+						"saved": {
+							"type": "string"
+						},
+						"updated": {
+							"type": "string"
+						},
+						"dialog": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"createTitle": {
+									"type": "string"
+								},
+								"renameTitle": {
+									"type": "string"
+								},
+								"nameLabel": {
+									"type": "string"
+								},
+								"namePlaceholder": {
+									"type": "string"
+								},
+								"shareLabel": {
+									"type": "string"
+								},
+								"save": {
+									"type": "string"
+								},
+								"saving": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"createTitle",
+								"renameTitle",
+								"nameLabel",
+								"namePlaceholder",
+								"shareLabel",
+								"save",
+								"saving"
+							]
+						},
+						"deleteDialog": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"title": {
+									"type": "string"
+								},
+								"description": {
+									"type": "string"
+								},
+								"sharedDescription": {
+									"type": "string"
+								},
+								"confirm": {
+									"type": "string"
+								},
+								"deleting": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"title",
+								"description",
+								"sharedDescription",
+								"confirm",
+								"deleting"
+							]
+						},
+						"errors": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"load": {
+									"type": "string"
+								},
+								"save": {
+									"type": "string"
+								},
+								"delete": {
+									"type": "string"
+								}
+							},
+							"required": ["load", "save", "delete"]
+						}
+					},
+					"required": [
+						"title",
+						"shared",
+						"personal",
+						"empty",
+						"saveNew",
+						"update",
+						"rename",
+						"share",
+						"unshare",
+						"delete",
+						"deselect",
+						"modified",
+						"saved",
+						"updated",
+						"dialog",
+						"deleteDialog",
+						"errors"
+					]
 				}
 			},
 			"required": [
@@ -16502,7 +16649,8 @@
 				"due",
 				"datePicker",
 				"dateFilter",
-				"timeTracking"
+				"timeTracking",
+				"savedViews"
 			]
 		},
 		"invitations": {

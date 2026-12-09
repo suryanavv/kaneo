@@ -15,7 +15,8 @@ type LookupResource =
   | "comment"
   | "column"
   | "workflowRule"
-  | "customField";
+  | "customField"
+  | "projectSavedView";
 
 type WorkspaceIdSource =
   | { type: "query"; key: string }
@@ -47,6 +48,7 @@ const RESOURCE_NOT_FOUND: Record<LookupResource, string> = {
   column: "Column not found",
   workflowRule: "Workflow rule not found",
   customField: "Custom field not found",
+  projectSavedView: "Saved view not found",
 };
 
 type WorkspaceAccessMiddlewareConfig = {
@@ -347,6 +349,22 @@ async function lookupScope(
       return column ?? null;
     }
 
+    case "projectSavedView": {
+      const [view] = await db
+        .select({
+          workspaceId: schema.projectTable.workspaceId,
+          projectId: schema.projectTable.id,
+        })
+        .from(schema.projectSavedViewTable)
+        .innerJoin(
+          schema.projectTable,
+          eq(schema.projectSavedViewTable.projectId, schema.projectTable.id),
+        )
+        .where(eq(schema.projectSavedViewTable.id, id))
+        .limit(1);
+      return view ?? null;
+    }
+
     case "workflowRule": {
       const [workflowRule] = await db
         .select({
@@ -479,6 +497,11 @@ export const workspaceAccess = {
   fromCustomField: (idKey = "id") =>
     workspaceAccessMiddleware({
       sources: [{ type: "lookup", resource: "customField", idKey }],
+    }),
+
+  fromProjectSavedView: (idKey = "id") =>
+    workspaceAccessMiddleware({
+      sources: [{ type: "lookup", resource: "projectSavedView", idKey }],
     }),
 
   fromProjectId: (idKey = "projectId") =>

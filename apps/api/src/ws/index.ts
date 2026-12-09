@@ -1167,6 +1167,19 @@ subscribeToEvent<{
   else broadcastToProject(projectId, message, initiatorId);
 });
 
+// Only shared views are announced; personal views never leave their owner.
+subscribeToEvent<{
+  projectId?: string;
+  initiatorId?: string;
+}>("project-saved-view.updated", async ({ projectId, initiatorId }) => {
+  if (!projectId) return;
+  broadcastToProject(
+    projectId,
+    { type: "SAVED_VIEWS_UPDATED", projectId },
+    initiatorId,
+  );
+});
+
 for (const eventName of taskUpdateEvents) {
   subscribeToEvent<TaskEvent>(eventName, async (data, options) => {
     const { projectId, initiatorId } = data;
